@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Curso ALA/CFT/FP 2026 — Avante AGF</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f0f2f5;display:flex;height:100vh;width:100vw;overflow:hidden}
+#sb{width:220px;background:#192936;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+#sb::-webkit-scrollbar{width:3px}
+#sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1)}
+.sb-hd{padding:14px 13px 10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sb-logo{font-size:13px;font-weight:700;color:#fff}
+.sb-sub{font-size:9px;color:rgba(255,255,255,.35);margin-top:1px}
+.sb-prog{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:9px;overflow:hidden}
+.sb-fill{height:100%;background:#FF3D45;border-radius:2px;transition:width .4s;width:0%}
+.sb-pct{font-size:9px;color:rgba(255,255,255,.3);margin-top:3px}
+.sb-sec{font-size:8px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.2);padding:11px 13px 5px}
+.sb-item{display:flex;align-items:center;gap:8px;padding:8px 13px;cursor:pointer;border-left:2px solid transparent;color:rgba(255,255,255,.42);font-size:11.5px;line-height:1.3;transition:all .15s;user-select:none}
+.sb-item:hover{background:rgba(255,255,255,.04);color:rgba(255,255,255,.75)}
+.sb-item.active{background:rgba(255,61,69,.1);border-left-color:#FF3D45;color:#fff;font-weight:600}
+.sb-item.done{color:rgba(255,255,255,.6)}
+.sb-item.locked{opacity:.28;cursor:not-allowed}
+.sb-dot{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;color:rgba(255,255,255,.5)}
+.sb-item.active .sb-dot{background:#FF3D45;color:#fff}
+.sb-item.done .sb-dot{background:#22c55e;color:#fff}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#ct{flex:1;overflow-y:auto;padding:20px 28px;min-width:0}
+#ct::-webkit-scrollbar{width:4px}
+#ct::-webkit-scrollbar-thumb{background:#dde2e8;border-radius:2px}
+#vbar{height:54px;background:#0a121c;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:10px;padding:0 16px;flex-shrink:0}
+.vav{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;cursor:pointer;transition:box-shadow .3s}
+.vav.on{box-shadow:0 0 0 5px rgba(124,58,237,.25),0 0 0 9px rgba(124,58,237,.1)}
+.vplay{width:34px;height:34px;border-radius:50%;background:#FF3D45;border:none;cursor:pointer;font-size:14px;color:#fff;flex-shrink:0;transition:all .15s}
+.vplay:hover{background:#e02d35;transform:scale(1.07)}
+.vstop{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);border:none;cursor:pointer;font-size:11px;color:#fff;flex-shrink:0}
+.vstop:hover{background:rgba(255,255,255,.15)}
+.vwaves{display:flex;align-items:center;gap:3px;height:20px;flex-shrink:0}
+.vwaves span{display:block;width:3px;border-radius:2px;background:#FF3D45;height:3px}
+.vwaves.on span:nth-child(1){animation:wv 1s 0s ease-in-out infinite}
+.vwaves.on span:nth-child(2){animation:wv 1s .1s ease-in-out infinite}
+.vwaves.on span:nth-child(3){animation:wv 1s .2s ease-in-out infinite}
+.vwaves.on span:nth-child(4){animation:wv 1s .3s ease-in-out infinite}
+.vwaves.on span:nth-child(5){animation:wv 1s .4s ease-in-out infinite}
+@keyframes wv{0%,100%{height:3px}50%{height:17px}}
+#vlbl{font-size:11px;color:rgba(255,255,255,.45);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbadge{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:10px;flex-shrink:0;white-space:nowrap}
+.vbadge.el{background:rgba(124,58,237,.3);color:#c4b5fd;border:1px solid rgba(124,58,237,.4)}
+.vbadge.sys{background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.1)}
+.vspd{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.55);border-radius:5px;padding:3px 6px;font-size:10.5px;font-family:inherit}
+.vnav{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.bprev{padding:5px 12px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.bprev:hover{background:rgba(255,255,255,.14)}
+.bnext{padding:5px 14px;background:#FF3D45;color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.bnext:hover{background:#e02d35}
+.vcnt{font-size:10px;color:rgba(255,255,255,.22)}
+#vmod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center}
+#vmod.open{display:flex}
+.vmbox{background:#fff;border-radius:14px;padding:26px 28px;max-width:430px;width:92%;box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.vmbox h3{font-size:15px;font-weight:700;color:#192936;margin-bottom:7px}
+.vmbox p{font-size:12px;color:#6b7280;line-height:1.65;margin-bottom:10px}
+.vmbox a{color:#FF3D45;font-weight:600}
+.vmbox label{display:block;font-size:11.5px;font-weight:600;color:#374151;margin-bottom:4px}
+.vmbox input[type=password]{width:100%;padding:9px 12px;border:1.5px solid #e9ecef;border-radius:7px;font-size:13px;font-family:inherit;margin-bottom:13px}
+.vmbox input[type=password]:focus{outline:none;border-color:#192936}
+.vopt{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid #e9ecef;border-radius:8px;cursor:pointer;margin-bottom:7px;transition:all .15s}
+.vopt:hover{border-color:#9ca3af}
+.vopt.sel{border-color:#FF3D45;background:#fff5f5}
+.vopt-ic{font-size:22px}
+.vopt-nm{font-size:12.5px;font-weight:700;color:#192936}
+.vopt-ds{font-size:11px;color:#6b7280}
+.vmfooter{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.bcancel{padding:8px 16px;background:#f1f3f5;color:#374151;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.bsave{padding:8px 18px;background:#FF3D45;color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.vmtip{background:#eff6ff;border:1px solid #bae6fd;border-radius:7px;padding:9px 12px;font-size:11.5px;color:#0c4a6e;margin-top:10px}
+.eye{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FF3D45;margin-bottom:6px}
+.ttl{font-size:22px;font-weight:700;color:#192936;line-height:1.2;margin-bottom:10px;font-family:Georgia,serif}
+.intro{font-size:13px;color:#6b7280;line-height:1.7;margin-bottom:16px;padding-left:12px;border-left:3px solid #FF3D45}
+.hcard{background:#192936;border-radius:12px;padding:clamp(20px,2.5vw,32px);margin-bottom:14px;position:relative;overflow:hidden;width:100%}
+.hcard::before{content:'';position:absolute;top:-35px;right:-35px;width:150px;height:150px;background:#FF3D45;opacity:.07;border-radius:50%}
+.httl{font-size:23px;font-weight:700;color:#fff;font-family:Georgia,serif;margin-bottom:7px;position:relative}
+.hsub{font-size:13px;color:rgba(255,255,255,.62);position:relative}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;position:relative}
+.pill{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:4px 11px;font-size:11px;color:rgba(255,255,255,.82)}
+.nbox{background:#fff;border:1.5px solid #e9ecef;border-radius:8px;padding:13px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nbox label{display:block;font-size:11.5px;font-weight:600;color:#374151;margin-bottom:5px}
+.nbox input{width:100%;padding:9px 12px;background:#f9fafb;border:1.5px solid #e9ecef;border-radius:6px;font-size:14px;color:#192936;font-family:inherit}
+.nbox input::placeholder{color:#9ca3af}
+.nbox input:focus{outline:none;border-color:#FF3D45}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.wc{background:#fff;border:0.5px solid #e9ecef;border-radius:8px;padding:13px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.wci{font-size:18px;margin-bottom:3px}
+.wc h4{font-size:11.5px;font-weight:700;color:#192936;margin-bottom:2px}
+.wc p{font-size:10.5px;color:#6b7280;line-height:1.45}
+.hl{border-radius:7px;padding:11px 14px;margin:10px 0;font-size:12.5px;line-height:1.6}
+.hl strong{font-weight:600}
+.hl.danger{background:#fee2e2;border-left:4px solid #ef4444;color:#991b1b}
+.hl.warn{background:#fef3c7;border-left:4px solid #f59e0b;color:#92400e}
+.hl.success{background:#dcfce7;border-left:4px solid #22c55e;color:#166534}
+.hl.info{background:#eff6ff;border-left:4px solid #3b82f6;color:#1e40af}
+.dl{list-style:none}
+.dl li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #e9ecef;font-size:12.5px;line-height:1.6}
+.dl li:last-child{border-bottom:none}
+.li-ic{font-size:18px;flex-shrink:0;margin-top:1px}
+.dl li strong{color:#192936;font-weight:600}
+.hint{display:flex;align-items:center;gap:7px;border-radius:7px;padding:6px 11px;margin-bottom:8px;font-size:11px;font-weight:600;border:1px solid}
+.hint-ic{font-size:14px;flex-shrink:0;animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hint-sub{font-size:10px;font-weight:400;margin-top:1px;line-height:1.3;opacity:.8}
+.hint.flip{background:linear-gradient(90deg,#fffbeb,#fef3c7);border-color:#f59e0b;color:#78350f}
+.hint.flip .hint-sub{color:#92400e}
+.hint.acc{background:linear-gradient(90deg,#f0f9ff,#e0f2fe);border-color:#38bdf8;color:#0c4a6e}
+.hint.acc .hint-sub{color:#0369a1}
+.hint.qz{background:linear-gradient(90deg,#f5f3ff,#ede9fe);border-color:#a78bfa;color:#4c1d95}
+.hint.qz .hint-sub{color:#5b21b6}
+.hint.cas{background:linear-gradient(90deg,#fdf4ff,#f3e8ff);border-color:#c084fc;color:#581c87}
+.hint.cas .hint-sub{color:#6b21a8}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:20px;align-items:start;justify-content:center}
+.fc{height:115px;perspective:700px;cursor:pointer;border-radius:9px;position:relative}
+.fg.la-etapas{grid-template-columns:repeat(auto-fit,minmax(170px,240px));justify-content:center}
+.fg.la-etapas .fc{height:155px}
+.fg.fp-cards{grid-template-columns:repeat(auto-fit,minmax(170px,260px));justify-content:center}
+.fg.fp-cards .fc{height:165px}
+.fg.fp-cards .fbd{font-size:10px;line-height:1.5}
+.fg.ft-cards{grid-template-columns:repeat(auto-fit,minmax(170px,260px));justify-content:center}
+.fg.ft-cards .fc{height:185px}
+.fg.ft-cards .fbd{font-size:10px;line-height:1.5}
+.fg.ft-cards .ff,.fg.ft-cards .fb{padding:10px 11px}
+.fg.la-etapas .fbd{font-size:10px;line-height:1.5}
+.fg.la-oblig{grid-template-columns:repeat(auto-fit,minmax(200px,280px));justify-content:center}
+.fg.la-oblig .fc{height:200px}
+.fg.la-oblig .fbd{font-size:10px;line-height:1.5}
+.fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .46s cubic-bezier(.4,0,.2,1)}
+.fc.fl .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:11px;text-align:center}
+.ff{background:linear-gradient(135deg,#192936,#243d52);border:1px solid rgba(255,255,255,.1)}
+.ffi{font-size:22px;margin-bottom:5px}
+.ffl{font-size:11px;font-weight:700;color:#fff;line-height:1.3}
+.ffh{font-size:9px;color:rgba(255,255,255,.45);margin-top:5px;animation:bounce 1.4s ease-in-out infinite}
+.fb{transform:rotateY(180deg)}
+.fbt{font-size:10.5px;font-weight:800;color:#fff;margin-bottom:5px;line-height:1.2}
+.fbd{font-size:10.5px;color:rgba(255,255,255,.92);line-height:1.5}
+.fg.tall .fbd{font-size:9px;line-height:1.5}
+.accw{border:0.5px solid #e9ecef;border-radius:9px;overflow:hidden;margin-bottom:12px}
+.achd{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;cursor:pointer;background:#fff;font-size:12px;font-weight:600;color:#192936;transition:background .14s;user-select:none}
+.achd:hover{background:#f9fafb}
+.achd.open{background:#eff6ff;color:#1d4ed8}
+.aci{width:22px;height:22px;border-radius:50%;background:#e9ecef;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .25s;flex-shrink:0}
+.achd:hover .aci{background:#6b7280;color:#fff}
+.achd.open .aci{background:#1d4ed8;color:#fff;transform:rotate(180deg)}
+.acbd{display:none;padding:12px 14px;font-size:12.5px;color:#374151;line-height:1.75;background:#fafbfc;border-top:0.5px solid #e9ecef;white-space:pre-line}
+.acbd.open{display:block}
+.acsp{border-bottom:0.5px solid #e9ecef}
+.steps{display:flex;flex-direction:column;gap:9px;margin:12px 0}
+.srow{display:flex;gap:12px;align-items:flex-start;background:#fff;border:0.5px solid #e9ecef;border-radius:9px;padding:13px 14px}
+.snum{width:32px;height:32px;border-radius:50%;background:#192936;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.stit{font-size:12.5px;font-weight:700;color:#192936;margin-bottom:2px}
+.sdsc{font-size:12px;color:#6b7280;line-height:1.6}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin:11px 0}
+.sgcard{background:#fff;border:0.5px solid #e9ecef;border-radius:8px;padding:11px}
+.sgcard-i{font-size:17px;margin-bottom:4px}
+.sgcard h5{font-size:11.5px;font-weight:700;color:#192936;margin-bottom:2px}
+.sgcard p{font-size:10.5px;color:#6b7280;line-height:1.45}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0;border-radius:8px;overflow:hidden}
+.tbl th{background:#192936;color:#fff;padding:8px 11px;text-align:left;font-size:11px;font-weight:600}
+.tbl td{padding:8px 11px;border-bottom:0.5px solid #e9ecef}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:#f9fafb}
+.qbox{background:#f0f4ff;border:1px solid #c7d2fe;border-radius:9px;padding:15px 17px;margin:12px 0}
+.qbox h4{font-size:12.5px;font-weight:700;color:#192936;margin-bottom:8px}
+.qq{font-size:13px;color:#374151;margin-bottom:10px;line-height:1.6}
+.qopts{display:flex;flex-direction:column;gap:6px}
+.qo{display:flex;align-items:flex-start;gap:7px;padding:9px 12px;background:#fff;border:2px solid #e9ecef;border-radius:7px;cursor:pointer;font-size:12.5px;line-height:1.5;transition:all .13s;text-align:left;width:100%;font-family:inherit;color:#1f2937}
+.qo:hover{border-color:#818cf8;background:#f8f9ff}
+.qo.ok{border-color:#22c55e;background:#dcfce7;color:#166534;cursor:default}
+.qo.bad{border-color:#ef4444;background:#fee2e2;color:#991b1b;cursor:default}
+.qfb{display:none;margin-top:9px;padding:9px 12px;border-radius:7px;font-size:12px;line-height:1.55}
+.csbox{background:#192936;color:#fff;border-radius:10px;padding:18px 20px;margin:12px 0}
+.cslbl{font-size:8px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#FF3D45;margin-bottom:5px}
+.csbox h4{font-size:13px;font-weight:700;margin-bottom:8px}
+.csbox p{font-size:12px;color:rgba(255,255,255,.82);line-height:1.7;margin-bottom:5px}
+.copts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.co{padding:9px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:7px;cursor:pointer;font-size:12px;color:rgba(255,255,255,.85);line-height:1.5;text-align:left;width:100%;font-family:inherit;transition:all .13s}
+.co:hover{background:rgba(255,255,255,.12)}
+.co.ok{background:rgba(34,197,94,.2);border-color:#22c55e;color:#bbf7d0;cursor:default}
+.co.bad{background:rgba(255,61,69,.2);border-color:#ef4444;color:#fecaca;cursor:default}
+.cfb{display:none;margin-top:9px;font-size:12px;color:rgba(255,255,255,.85);background:rgba(255,255,255,.06);padding:9px 12px;border-radius:7px;line-height:1.6}
+.eq{background:#fff;border:0.5px solid #e9ecef;border-radius:9px;padding:14px 16px;margin-bottom:11px}
+.eq p{font-size:12.5px;font-weight:600;color:#192936;margin-bottom:9px;line-height:1.5}
+.eo{display:flex;align-items:flex-start;gap:7px;padding:8px 11px;border:1.5px solid #e9ecef;border-radius:6px;margin-bottom:5px;cursor:pointer;font-size:12px;background:#fff;font-family:inherit;text-align:left;width:100%;color:#1f2937;line-height:1.5;transition:all .12s}
+.eo:hover{border-color:#818cf8;background:#f8f9ff}
+.eo.sel{border-color:#192936;background:#eff6ff;font-weight:500}
+.eo.eok{border-color:#22c55e;background:#dcfce7;color:#166534;cursor:default}
+.eo.eno{border-color:#ef4444;background:#fee2e2;color:#991b1b;cursor:default}
+.rcard{text-align:center;padding:32px 24px;background:#fff;border-radius:12px;border:0.5px solid #e9ecef;margin-bottom:16px}
+.rscore{font-size:56px;font-weight:800;font-family:Georgia,serif;line-height:1;margin-bottom:5px}
+.rscore.pass{color:#22c55e}
+.rscore.fail{color:#ef4444}
+.cert{background:#fff;border:3px solid #192936;border-radius:12px;padding:32px 44px;text-align:center;position:relative;overflow:hidden;margin:14px 0;box-shadow:0 6px 28px rgba(0,0,0,.09)}
+.certc{position:absolute;width:65px;height:65px;background:#FF3D45;opacity:.07;border-radius:50%}
+.certnm{font-family:Georgia,serif;font-size:26px;font-weight:700;color:#FF3D45;margin:10px 0 8px;padding:5px;border-bottom:2px solid #e9ecef}
+.certft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;padding-top:14px;border-top:0.5px solid #e9ecef}
+.certsig{text-align:center}
+.certln{width:130px;border-top:1.5px solid #192936;margin-bottom:4px}
+.certr{font-size:10px;font-weight:700;color:#192936}
+.certo{font-size:9px;color:#9ca3af}
+.bp{background:#FF3D45;color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .12s}
+.bp:hover{background:#e02d35}
+.bg{background:#f1f3f5;color:#192936;border:0.5px solid #d1d5db;border-radius:8px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.bg:hover{background:#e5e7eb}
+@media print{#sb,#vbar,#vmod,.vnav{display:none!important}#main{display:block}#ct{overflow:visible;padding:20px}.cert{box-shadow:none}}
+
+/* ── DATO CLAVE ───────────────────────────────────────────── */
+.dk{display:flex;gap:12px;align-items:flex-start;background:#fff5f5;border:2px solid #FF3D45;border-radius:10px;padding:13px 15px;margin:11px 0}
+/* LA section title */
+.la-section-ttl{font-size:13px;font-weight:700;color:#192936;margin:20px 0 6px;padding-left:11px;border-left:3px solid #FF3D45}
+.la-section-sub{font-size:12px;color:#6b7280;margin-bottom:10px;line-height:1.55}
+/* Horizontal dato clave */
+.siglas-box{background:#f8fafc;border:1px solid #e9ecef;border-radius:7px;padding:8px 13px;margin:12px 0 4px;font-size:11px;color:#6b7280;line-height:1.7}
+.siglas-box strong{color:#374151;font-weight:700}
+.dk-h{display:flex;align-items:center;gap:14px;background:#fff5f5;border:2px solid #FF3D45;border-radius:10px;padding:13px 18px;margin:14px 0}
+.dk-h-ic{font-size:24px;flex-shrink:0}
+.dk-h-txt{font-size:13px;font-weight:600;color:#192936;line-height:1.5}
+.dk-ic{font-size:26px;flex-shrink:0;line-height:1}
+
+.dk-txt{font-size:13px;font-weight:700;color:#192936;line-height:1.45}
+
+/* ── XP BAR EN SIDEBAR ────────────────────────────────────── */
+.xp-row{display:flex;align-items:center;gap:6px;margin-top:8px}
+.xp-bar{flex:1;height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:3px;transition:width .5s}
+.xp-lbl{font-size:9px;color:#fbbf24;font-weight:700;flex-shrink:0;min-width:36px;text-align:right}
+.sb-stars{font-size:9px;margin-left:auto;flex-shrink:0}
+
+/* ── XP TOAST ─────────────────────────────────────────────── */
+#xp-toast{position:fixed;top:20px;right:24px;background:linear-gradient(135deg,#1e3a52,#192936);border:1px solid rgba(251,191,36,.35);border-radius:12px;padding:11px 16px;z-index:8888;opacity:0;transform:translateY(-10px);transition:all .4s;pointer-events:none;min-width:190px}
+#xp-toast.show{opacity:1;transform:translateY(0)}
+.t-ttl{font-size:10px;font-weight:800;color:#fbbf24;margin-bottom:3px;letter-spacing:.04em}
+.t-body{font-size:13px;color:#fff;font-weight:700}
+.t-sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px}
+
+/* ── STAR AWARD MODAL ─────────────────────────────────────── */
+#star-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9000;align-items:center;justify-content:center}
+#star-modal.open{display:flex}
+.smbox{background:#fff;border-radius:16px;padding:32px 36px;text-align:center;max-width:320px;width:90%;box-shadow:0 28px 70px rgba(0,0,0,.25)}
+.sm-em{font-size:52px;margin-bottom:8px;display:block;animation:starPop .5s cubic-bezier(.175,.885,.32,1.275) both}
+@keyframes starPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.sm-ttl{font-family:Georgia,serif;font-size:20px;font-weight:700;color:#192936;margin-bottom:5px}
+.sm-mod{font-size:12px;color:#6b7280;margin-bottom:10px}
+.sm-xp{font-size:15px;font-weight:700;color:#f59e0b;margin-bottom:18px}
+.sm-btn{padding:10px 24px;background:#FF3D45;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+
+/* ── MINI RESUMEN ─────────────────────────────────────────── */
+.resumen{background:#fff;border:0.5px solid #e9ecef;border-radius:12px;padding:20px 22px;margin:10px 0}
+.res-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.res-ic{width:38px;height:38px;border-radius:50%;background:#192936;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.res-ttl{font-size:15px;font-weight:700;color:#192936;font-family:Georgia,serif}
+.res-sub{font-size:11px;color:#6b7280}
+.res-items{display:flex;flex-direction:column;gap:8px}
+.ri{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#f8fafc;border-radius:8px;border-left:3px solid #FF3D45}
+.ri-n{width:22px;height:22px;border-radius:50%;background:#FF3D45;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;margin-top:1px}
+.ri-t{font-size:12.5px;color:#374151;line-height:1.55}
+.ri-t strong{color:#192936;font-weight:700}
+.res-xp{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:10px;background:linear-gradient(90deg,#fffbeb,#fef3c7);border-radius:8px;border:1px solid #f59e0b}
+.res-xp span{font-size:12px;font-weight:700;color:#78350f}
+.res-xps{font-size:18px;font-weight:800;color:#d97706}
+
+/* ── FLIP CARD CHECK ──────────────────────────────────────── */
+.fc-ck{position:absolute;top:5px;right:5px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:8px;z-index:10;transition:all .3s;color:#fff}
+.fc.fl .fc-ck{background:#22c55e}
+
+/* ── ACCORDION CHECK ──────────────────────────────────────── */
+.acc-ck{font-size:11px;color:#22c55e;margin-right:4px;opacity:0;transition:opacity .3s}
+.acc-ck.on{opacity:1}
+
+/* ── LOCK NOTICE ──────────────────────────────────────────── */
+.lock-n{display:none;font-size:11.5px;color:#92400e;background:#fef3c7;border:1px solid #f59e0b;border-radius:7px;padding:8px 12px;margin-top:8px;text-align:center;font-weight:600}
+.lock-n.on{display:block}
+
+/* ── SVG ILLUSTRATION ─────────────────────────────────────── */
+.illus{margin:11px 0;display:flex;justify-content:center}
+.illus svg{max-width:100%;height:auto}
+
+.fg.tall{grid-template-columns:repeat(auto-fit,minmax(170px,240px));justify-content:center}
+.fg.tall .fc{height:175px}
+.fg.tall2{grid-template-columns:repeat(auto-fit,minmax(200px,280px));justify-content:center}
+.fg.tall2 .fc{height:235px}
+.fg.pep{grid-template-columns:repeat(auto-fit,minmax(185px,260px));justify-content:center}
+.fg.pep .fc{height:225px}
+.fg.pep .fbd{font-size:9px;line-height:1.5}
+.fg.pep .ff,.fg.pep .fb{padding:10px}
+.fg.tall2 .fbd{font-size:9px;line-height:1.55}
+.fg.tall2 .ff,.fg.tall2 .fb{padding:12px 11px}
+.fg.tall .ff,.fg.tall .fb{padding:12px 11px}
+
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE SYSTEM — screen-size adaptive layout
+   Goal: 90-95% width utilization on all screen sizes
+   ═══════════════════════════════════════════════════ */
+
+/* XL: 1600px+ (wide monitors, fullscreen) */
+@media screen and (min-width:1600px){
+  #sb{width:260px}
+  #ct{padding:28px 48px}
+  .fg{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .fc{height:130px}
+  .ttl{font-size:26px}
+  .intro,.sdsc,.acbd,.fbd{font-size:14px}
+  .tbl{font-size:13px}
+  .tbl th,.tbl td{padding:10px 14px}
+  .hcard{padding:32px 36px}
+  .httl{font-size:27px}
+  .hsub{font-size:14px}
+  .qbox,.eq{padding:18px 22px}
+  .qq{font-size:14px}
+  .qo,.eo,.co{font-size:13.5px;padding:10px 14px}
+  .sgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .sgcard{padding:14px}
+  .dk-h-txt,.ri-t{font-size:14px}
+  .csbox{padding:22px 26px}
+  .csbox p,.csbox h4{font-size:14px}
+  .wg{grid-template-columns:repeat(4,1fr)}
+  .hl{font-size:13.5px;padding:13px 18px}
+  .steps{gap:11px}
+  .srow{padding:16px 18px}
+  .stit{font-size:13.5px}
+}
+
+/* LG: 1280px–1599px (typical laptop/monitor expanded) */
+@media screen and (min-width:1280px) and (max-width:1599px){
+  #sb{width:240px}
+  #ct{padding:24px 40px}
+  .fg{grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px}
+  .fc{height:122px}
+  .ttl{font-size:23px}
+  .intro{font-size:13.5px}
+  .tbl{font-size:12.5px}
+  .hcard{padding:28px 32px}
+  .httl{font-size:25px}
+  .wg{grid-template-columns:repeat(4,1fr)}
+  .sgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+
+/* MD: 900px–1279px (small laptops, tablets landscape) */
+@media screen and (min-width:900px) and (max-width:1279px){
+  #sb{width:210px}
+  #ct{padding:20px 28px}
+  .fg{grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
+  .ttl{font-size:20px}
+  .wg{grid-template-columns:repeat(3,1fr)}
+}
+
+/* SM: 600px–899px (tablets portrait, small windows) */
+@media screen and (max-width:899px){
+  #sb{width:72px}
+  .sb-logo,.sb-sub,#sbpct,.sb-prog,#edit-badge,.sb-item span:not(.sb-dot),
+  .sb-sec,.sb-stars{display:none!important}
+  .sb-hd{padding:12px 0;display:flex;justify-content:center}
+  .sb-item{justify-content:center;padding:10px 0;gap:0}
+  #ct{padding:16px 18px}
+  .fg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .ttl{font-size:19px}
+  .wg{grid-template-columns:1fr 1fr}
+  .sgrid{grid-template-columns:1fr 1fr}
+}
+
+/* XS: under 600px (mobile) */
+@media screen and (max-width:599px){
+  #sb{display:none}
+  #ct{padding:14px 14px}
+  .fg{grid-template-columns:1fr 1fr;gap:7px}
+  .ttl{font-size:17px}
+  .wg{grid-template-columns:1fr 1fr}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .bnext,.bprev{font-size:11px;padding:5px 10px}
+  .hcard{padding:18px}
+  .httl{font-size:18px}
+}
+#innom{border:2px solid #FF585F!important;background:#fff9f9}
+#innom.ok{border-color:#22c55e!important;background:#f0fdf4}
+#innom:focus{outline:none}
+.nom-warn{color:#FF585F;font-size:11px;font-weight:600;margin-top:5px;display:none}
+.nom-warn.show{display:block}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<nav id="sb">
+  <div class="sb-hd">
+    <div class="sb-logo">Avante AGF</div>
+    <div class="sb-sub">Curso ALA/CFT/FP 2026</div>
+    <div class="sb-prog"><div class="sb-fill" id="sbfill"></div></div>
+    <div class="sb-pct" id="sbpct">0% completado</div>
+    <div id="edit-badge" onclick="toggleEditMode()" style="display:none!important" title="Clic para cambiar modo" style="margin-top:8px;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.3)">
+      <span style="width:7px;height:7px;border-radius:50%;background:#fbbf24;flex-shrink:0" id="edit-dot"></span>
+      <span style="font-size:9px;color:#fbbf24;font-weight:700" id="edit-lbl">MODO EDICIÓN</span>
+    </div>
+    <div class="xp-row"><div class="xp-bar"><div class="xp-fill" id="xpfill" style="width:0%"></div></div><span class="xp-lbl" id="xplbl">0 XP</span></div>
+  </div>
+  <div class="sb-sec">Módulos</div>
+  <div class="sb-item active" id="n0" onclick="jmp(0)"><div class="sb-dot">★</div>Introducción<span class="sb-stars" id="st0"></span></div>
+  <div class="sb-item locked" id="n1" onclick="jmp(1)"><div class="sb-dot">1</div>Lavado de Activos (LA)<span class="sb-stars" id="st1"></span></div>
+  <div class="sb-item locked" id="n2" onclick="jmp(2)"><div class="sb-dot">2</div>Financiamiento del Terrorismo (FT)<span class="sb-stars" id="st2"></span></div>
+  <div class="sb-item locked" id="n3" onclick="jmp(3)"><div class="sb-dot">3</div>Financiamiento Proliferación (FP)<span class="sb-stars" id="st3"></span></div>
+  <div class="sb-item locked" id="n4" onclick="jmp(4)"><div class="sb-dot">4</div>Debida Diligencia — KYC<span class="sb-stars" id="st4"></span></div>
+  <div class="sb-item locked" id="n5" onclick="jmp(5)"><div class="sb-dot">5</div>PEP<span class="sb-stars" id="st5"></span></div>
+  <div class="sb-item locked" id="n6" onclick="jmp(6)"><div class="sb-dot">6</div>Señales de Alerta<span class="sb-stars" id="st6"></span></div>
+  <div class="sb-item locked" id="n7" onclick="jmp(7)"><div class="sb-dot">7</div>Evaluación Final<span class="sb-stars" id="st7"></span></div>
+</nav>
+<div id="main">
+  <div id="ct"></div>
+  <div id="vbar">
+    <div class="vav" id="vav" title="Doble clic para activar voz humana ElevenLabs">🎙️</div>
+    <button class="vplay" id="vbtn" onclick="togVoz()">▶</button>
+    <div class="vwaves" id="vwav"><span></span><span></span><span></span><span></span><span></span></div>
+    <span id="vlbl">Clic en ▶ para escuchar — doble clic en 🎙️ para activar voz humana real</span>
+    <span class="vbadge sys" id="vbadge">Voz sistema</span>
+    <select class="vspd" id="vspd"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select>
+    <button class="vstop" onclick="stopVoz()">⏹</button>
+    <div class="vnav" id="vnav">
+      <button class="bprev" id="bprev" onclick="prev()">← Anterior</button>
+      <span class="vcnt" id="vcnt"></span>
+      <button class="bnext" id="bnext" onclick="nxt()">Siguiente →</button>
+    </div>
+  </div>
+</div>
+<div id="vmod">
+  <div class="vmbox">
+    <h3>🎙️ Activar voz humana real</h3>
+    <p>ElevenLabs genera voces de calidad humana. Ingresa tu API Key gratuita (10.000 caracteres/mes sin costo).</p>
+    <p style="margin-bottom:11px"><a href="https://elevenlabs.io/sign-up" target="_blank">→ Crear cuenta gratuita en elevenlabs.io</a></p>
+    <label>API Key de ElevenLabs</label>
+    <input type="password" id="elkey" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx">
+    <label style="margin-bottom:6px">Selecciona la voz:</label>
+    <div class="vopt sel" onclick="pickV(this,'EXAVITQu4vr4xnSDxMaL')"><span class="vopt-ic">👩</span><div><div class="vopt-nm">Sara</div><div class="vopt-ds">Femenina · Natural y cálida · Español neutro</div></div></div>
+    <div class="vopt" onclick="pickV(this,'TX3LPaxmHKxFdv7VOQHJ')"><span class="vopt-ic">👨</span><div><div class="vopt-nm">Liam</div><div class="vopt-ds">Masculino · Profesional · Tono claro</div></div></div>
+    <div class="vopt" onclick="pickV(this,'XB0fDUnXU5powFXDhCwa')"><span class="vopt-ic">👩</span><div><div class="vopt-nm">Charlotte</div><div class="vopt-ds">Femenina · Expresiva · Tono cálido</div></div></div>
+    <div class="vopt" onclick="pickV(this,'nPczCjzI2devNBz1zQrb')"><span class="vopt-ic">👨</span><div><div class="vopt-nm">Brian</div><div class="vopt-ds">Masculino · Calmado · Transmite autoridad</div></div></div>
+    <input type="hidden" id="elvid" value="EXAVITQu4vr4xnSDxMaL">
+    <div class="vmtip">💡 <strong>Sin API Key:</strong> El curso funciona igual con la mejor voz española disponible en tu dispositivo, completamente sin internet.</div>
+    <div class="vmfooter">
+      <button class="bcancel" onclick="closeMod()">Cancelar</button>
+      <button class="bsave" onclick="saveV()">Guardar y activar ✓</button>
+    </div>
+  </div>
+</div>
+<script>
+
+'use strict';
+// ── MODO EDICIÓN: true = navegar libremente (solo en preview)
+//                 false = comportamiento normal (versión descargable)
+var EDIT_MODE = false;
+
+// ═══════════════════════════════════════════
+// DATOS DEL CURSO (inyectados desde template)
+// ═══════════════════════════════════════════
+var MODS=[
+{id:0,name:'Introducción',slides:[
+ {t:'hero',v:'Bienvenido al curso de Prevencion de Lavado de Activos, Financiamiento del Terrorismo y Financiamiento de la Proliferacion de Avante AGF. Ingresa tu nombre completo en el campo para personalizar tu certificado.'},
+ {t:'norm',v:'Marco normativo aplicable a Avante AGF. La Ley 19.913 crea la UAF. La Circular N 62 vigente desde junio 2025 consolida 24 circulares anteriores.'}
+]},
+{id:1,name:'Lavado de Activos (LA)',slides:[
+ {t:'la1',v:'Modulo 1: Lavado de Activos. Haz clic en cada tarjeta para ver la definicion completa.'},
+ {t:'la2',v:'Riesgos de Lavado de Activos en Chile y obligaciones principales de Avante AGF. Haz clic en cada seccion del acordeon.'},
+ {t:'circ',v:'Novedades de la Circular N 62 vigente desde junio 2025.'},
+ {t:'quiz',qid:'q1',v:'Pregunta de comprension del modulo 1.',
+  q:'Un cliente invierte $500 millones en un fondo de Avante en efectivo, en cuotas de $50 millones durante 10 días. ¿Cuál es la etapa del LA más probable?',
+  o:['Integración — quiere dar apariencia legítima','Estratificación — múltiples transacciones para ocultar','Colocación — introduce dinero fraccionado al sistema','No es lavado porque las cuotas individuales son pequeñas'],
+  c:2,e:'El fraccionamiento en cuotas (smurfing) es la técnica clásica de la etapa de Colocación, donde el dinero ilícito intenta ingresar al sistema financiero.'},
+ {t:'res',mod:1,title:'Lo esencial del Módulo 1 — LA',items:['El LA tiene <strong>3 etapas</strong>: Colocación, Estratificación e Integración. Los fondos de inversión son vulnerables en Integración.','El <strong>ROS</strong> debe enviarse a la UAF <strong>en el menor tiempo posible</strong> (Art. C, c.4 Circular N°62) y conservarse documentado por <strong>5 años</strong>.','El <strong>ROE</strong> (Reporte de Operación en Efectivo) es obligatorio para operaciones en efectivo que superen los <strong>USD 10.000</strong> o su equivalente en pesos chilenos (Art. D, d.1 Circular N°62).'],xp:150}
+]},
+{id:2,name:'Financiamiento del Terrorismo (FT)',slides:[
+ {t:'ft1',v:'Modulo 2: Financiamiento del Terrorismo. El FT consiste en proveer fondos para actos terroristas, independientemente de si los fondos son de origen licito o ilicito. Haz clic en cada tarjeta para ver la definicion.'},
+ {t:'ft2',v:'Riesgos de Financiamiento del Terrorismo en Chile y obligaciones de reporte. El riesgo es considerado medio. Las principales vulnerabilidades son las organizaciones sin fines de lucro, las zonas fronterizas y los activos virtuales. Haz clic en cada seccion.'},
+ {t:'quiz',qid:'q_ft',v:'Pregunta de comprension del modulo de Financiamiento del Terrorismo.',
+  q:'¿Cuál es la diferencia fundamental entre el Lavado de Activos (LA) y el Financiamiento del Terrorismo (FT)?',
+  o:['El FT solo ocurre en el extranjero, el LA puede ocurrir en Chile','En el FT los fondos pueden ser de origen lícito o ilícito; en el LA siempre son ilícitos','El FT solo involucra montos superiores a 1.000 UF','El LA y el FT son exactamente iguales — solo cambia el nombre'],
+  c:1,e:'En el FT los fondos pueden provenir de donaciones, negocios legales u otras fuentes lícitas. Lo que define el delito es el destino de los fondos, no su origen.'},
+ {t:'res',mod:2,title:'Lo esencial del Módulo 2 — FT',items:['En el FT los fondos pueden ser de <strong>origen lícito o ilícito</strong>. Lo que define el delito es el <strong>destino</strong>: financiar actos terroristas.','Las principales vulnerabilidades en Chile son las <strong>OSFL</strong> (Organizaciones Sin Fines de Lucro), las fronteras y los <strong>activos virtuales</strong>.','Avante AGF debe reportar a la UAF mediante <strong>ROS en el menor tiempo posible</strong> toda operación que genere sospecha de FT (Art. C, c.4 Circular N°62).'],xp:150}
+]},
+{id:3,name:'Financiamiento Proliferación (FP)',slides:[
+ {t:'fp1',v:'Modulo 2: Financiamiento de la Proliferacion. A diferencia del LA, el FP no requiere fondos ilicitos. Haz clic en cada tarjeta.'},
+ {t:'fp2',v:'Sistema Internacional de Sanciones. Ante coincidencia con listas ONU, congelar inmediatamente sin avisar al cliente. Haz clic en cada seccion.'},
+ {t:'quiz',qid:'q2',v:'Pregunta de comprension del modulo 2.',
+  q:'Un nuevo cliente aparece en la SDN List de OFAC. ¿Qué debe hacer Avante?',
+  o:['Aceptar al cliente pero reportar a la UAF en 30 días','Rechazar al cliente y esperar instrucción de la CMF','Rechazar la relación de negocio y reportar inmediatamente a la UAF','Aceptarlo si presenta documentación de origen lícito'],
+  c:2,e:'Aparecer en la SDN List obliga al rechazo inmediato y al reporte a la UAF. No hay excepciones.'},
+ {t:'res',mod:3,title:'Lo esencial del Módulo 3 — FP',items:['El FP financia armas de destrucción masiva. A diferencia del LA, <strong>los fondos pueden ser de origen lícito</strong>.','Ante coincidencia con listas ONU: <strong>congelar inmediatamente</strong> sin avisar al cliente y enviar ROS.','Revisar las <strong>4 listas</strong> antes de todo onboarding: UAF Chile, CSNU, SDN List (OFAC), EU List.'],xp:150}
+]},
+{id:4,name:'Debida Diligencia — KYC',slides:[
+ {t:'ddc',v:'Modulo 3: Debida Diligencia de Clientes. Tres niveles: Simplificada, Basica y Reforzada. Haz clic en cada tarjeta.'},
+ {t:'quiz',qid:'q3',v:'Pregunta de comprension del modulo 3.',
+  q:'Una SpA con tres accionistas al 33.3% cada uno. El representante se niega a identificar a los accionistas. ¿Qué debe hacer Avante?',
+  o:['Aceptar: la SpA es entidad legal registrada en Chile','Solicitar solo el RUT de la SpA y proceder','Rechazar la relación de negocio y evaluar si corresponde un ROS','Aceptar pero aplicar DDC simplificada'],
+  c:2,e:'La negativa a identificar al beneficiario final es causal de rechazo. Debe evaluarse si amerita un ROS a la UAF.'},
+ {t:'res',mod:4,title:'Lo esencial del Módulo 4 — KYC',items:['El <strong>Beneficiario Final</strong> es la persona natural con <strong>10% o más del capital</strong> o control efectivo. Identificarlo es siempre obligatorio.','La <strong>Ficha de Cliente</strong> debe actualizarse al menos <strong>una vez al año</strong>.','Ante negativa de identificar el BF: <strong>rechazar la relación</strong> y evaluar un ROS a la UAF.'],xp:150}
+]},
+{id:5,name:'PEP',slides:[
+ {t:'pep1',v:'Modulo 4: Personas Politicamente Expuestas. Clasificacion aplica durante el cargo y por 12 a 18 meses posteriores. Haz clic en cada tarjeta.'},
+ {t:'pep2',v:'Procedimiento ante un cliente PEP. Identificacion activa. DDC Reforzada obligatoria. Aprobacion de la alta administracion antes del onboarding. Monitoreo intensificado. Revision anual.'},
+ {t:'quiz',qid:'q4',v:'Pregunta de comprension del modulo 4.',
+  q:'La hija de un exministro que dejó el cargo hace 6 meses quiere invertir en un fondo de Avante. ¿Cómo debe ser tratada?',
+  o:['Como cliente normal, ya que el padre ya no está en funciones','Como PEP por asociación, con DDC Reforzada y aprobación de alta administración','Solo verificar listas de sanciones y proceder','Rechazar la solicitud por ser familiar de funcionario público'],
+  c:1,e:'Es PEP por asociación: familiar directa de un exministro que cesó hace solo 6 meses. Requiere DDC Reforzada y aprobación de la alta administración.'},
+ {t:'res',mod:5,title:'Lo esencial del Módulo 5 — PEP',items:['Un PEP es una <strong>categoría de riesgo</strong>, no una sospecha. Según Art. h.1: aplica por al menos <strong>un año</strong> tras cesar el cargo.','PEP por Asociación (Art. h.2): cónyuge, conviviente civil, <strong>abuelos/as, nietos/as y hermanos/as</strong>, y personas con pacto de actuación conjunta con poder de voto suficiente.','Art. h.4: Todo onboarding de PEP requiere: <strong>aprobación de la alta gerencia</strong> + investigar fuente del patrimonio y fondos + DDC continua intensificada.'],xp:150}
+]},
+{id:6,name:'Señales de Alerta',slides:[
+ {t:'al1',v:'Modulo 5: Senales de Alerta. Haz clic en cada categoria para ver las senales detalladas.'},
+ {t:'al2',v:'Protocolo de accion: documentar, analizar, escalar al Oficial de Cumplimiento. No se necesita certeza: la sospecha razonada es suficiente.'},
+ {t:'caso',cid:'c1',v:'Caso Practico 1: El Inversor Urgente.',
+  sc:'Rodrigo, ejecutivo de ventas, recibe llamada de un nuevo cliente que quiere invertir $200 millones ese mismo día. Cuando solicita la DDC, el cliente responde: “eso es pura burocracia, ya lo he hecho en otras AGF sin ese problema".',
+  o:['Proceder para no perder al cliente y completar la DDC después','Solicitar solo el RUT y cédula, posponer el resto para mañana','Informar que no es posible proceder sin DDC completa, escalar al Oficial de Cumplimiento y documentar','Aceptar la inversión: $200M es monto bajo'],
+  c:2,e:'La urgencia como excusa para saltarse la DDC es una señal de alerta clásica. Ningún negocio justifica omitir los procedimientos de cumplimiento.'},
+ {t:'caso',cid:'c2',v:'Caso Practico 2: El Rescate Sospechoso.',
+  sc:'Elena nota que un cliente que invirtó $450 millones hace 3 semanas solicita el rescate total, aceptando perder la rentabilidad. Quiere transferir el dinero a una cuenta en Panamá a nombre de una sociedad anónima.',
+  o:['Procesar el rescate: es derecho del cliente retirar sus fondos','Procesar pero avisar discretamente al cliente','Detener la operación, documentar y escalar al Oficial de Cumplimiento para evaluar un ROS','Consultar con el jefe directo del cliente'],
+  c:2,e:'El rescate inmediato con pérdida aceptada hacia una cuenta offshore son señales de alerta que requieren análisis y posible ROS.'},
+ {t:'caso',cid:'c3',v:'Caso Practico 3: El Presionado.',
+  sc:'Pedro trabaja en el back office de Avante. Su gerente le indica que "agilice" la aprobación de un nuevo cliente porque es "amigo del directorio". Los fondos provienen de las Islas Caimán y la DDC está incompleta.',
+  o:['Agilizar el proceso: el cliente viene recomendado por el directorio','Pedir documentos, pero si no los envía en 48h proceder igual','No procesar el caso, documentar y reportar directamente al Oficial de Cumplimiento','Aprobar solo si el monto es inferior a USD 10.000 equivalente'],
+  c:2,e:'La presión interna para saltarse procedimientos es una señal de alerta en sí misma. El Oficial de Cumplimiento tiene independencia funcional.'},
+ {t:'res',mod:6,title:'Lo esencial del Módulo 6 — Alertas',items:['Ante una señal de alerta: <strong>Documentar → Analizar → Escalar al O.C.</strong> Nunca al jefe directo ni al cliente.','La <strong>urgencia injustificada</strong> y los <strong>fondos desde jurisdicciones opacas</strong> son las señales más frecuentes en AGF.','El <strong>Tipping Off</strong> es un <strong>delito penal</strong> en Chile. Prohibición absoluta.'],xp:200}
+]},
+{id:7,name:'Evaluación Final',slides:[
+ {t:'exam',v:''}
+]}
+]
+
+var AQ=[
+ {q:'¿Cuál es el objetivo principal del Lavado de Activos?',o:['Financiar organizaciones terroristas','Dar apariencia legítima a fondos de origen ilícito','Evadir el pago de impuestos directamente','Financiar armas de destrucción masiva'],c:1},
+ {q:'¿En qué etapa del lavado los fondos se reintegran a la economía formal como recursos aparentemente lícitos?',o:['Colocación','Estratificación','Integración','Fragmentación'],c:2},
+ {q:'Según la Ley N°19.913, ¿quién es la autoridad receptora de los ROS en Chile?',o:['CMF','UAF','SII','Banco Central'],c:1},
+ {q:'¿Cuál es el monto mínimo en efectivo que obliga a Avante AGF a presentar un ROE según la Circular N°62?',o:['USD 1.000 o su equivalente en pesos','USD 3.000 o su equivalente en pesos','USD 10.000 o su equivalente en pesos','Solo aplica para montos en UF superiores a 450'],c:2},
+ {q:'Una diferencia fundamental entre el FT y el LA es que:',o:['En el FT los montos son siempre superiores a 1.000 UF','En el FT los fondos pueden tener origen lícito o ilícito','El FT solo ocurre en el extranjero','El LA no requiere delito base'],c:1},
+ {q:'¿Qué son las listas de sanciones en el contexto del FP?',o:['Listas de clientes morosos del SII','Registros de individuos y entidades que no pueden recibir servicios financieros por resoluciones internacionales','Listas de fondos prohibidos por la CMF','Registros de PEP publicados por el Servel'],c:1},
+ {q:'Si Avante AGF identifica que un cliente está en listas de sanciones de la ONU, ¿qué debe hacer INMEDIATAMENTE?',o:['Informar al cliente que no puede operar','Esperar instrucción de la CMF','Congelar los activos y reportar a la UAF sin previo aviso al cliente','Devolver los fondos al cliente'],c:2},
+ {q:'¿Qué es la Debida Diligencia Reforzada?',o:['Un proceso más rápido para clientes VIP','Un procedimiento intensificado de verificación para clientes de alto riesgo','La DDC aplicable solo a personas jurídicas extranjeras','Un reporte mensual adicional a la UAF'],c:1},
+ {q:'¿Cuándo debe Avante AGF identificar al Beneficiario Final de un cliente persona jurídica?',o:['Solo cuando el cliente solicita un rescate mayor a 1.000 UF','Solo si la empresa está en el extranjero','Siempre, al momento del onboarding y durante toda la relación','Solo si la CMF lo solicita'],c:2},
+ {q:'¿Cuál es el porcentaje mínimo de participación que determina que una persona natural es Beneficiario Final?',o:['5%','10%','25%','51%'],c:1},
+ {q:'¿Quién es considerado una Persona Políticamente Expuesta (PEP)?',o:['Solo el Presidente de la República','Cualquier persona que trabaja en el sector público','Personas que desempeñan o han desempeñado funciones públicas prominentes','Cualquier persona con patrimonio superior a 10.000 UF'],c:2},
+ {q:'La hija de un senador en ejercicio solicita abrir cuenta en un fondo de Avante. ¿Cómo debe ser tratada?',o:['Como cliente normal, ella no tiene cargo público','Como PEP por asociación, requiriendo DDC Reforzada y aprobación de alta administración','Debe ser rechazada automáticamente','Solo se requiere declaración jurada'],c:1},
+ {q:'¿Qué significa Tipping Off en el contexto ALA/CFT?',o:['Un incentivo para reportar operaciones sospechosas','La práctica prohibida de informar a un cliente que es objeto de un ROS o investigación','El proceso de actualizar información de clientes','El reporte de operaciones de bajo riesgo'],c:1},
+ {q:'Un cliente rescata su fondo aceptando penalización y pide transferencia a cuenta en Islas Caimán a nombre de SA. ¿Acción correcta?',o:['Procesar el rescate, es su derecho','Procesar pero informar a la CMF en 72 horas','Detener la operación y escalar al Oficial de Cumplimiento para evaluar un ROS','Pedir autorización al Directorio'],c:2},
+ {q:'¿Cuánto tiempo mínimo debe Avante AGF conservar la documentación de clientes?',o:['1 año','3 años','5 años','10 años'],c:2},
+ {q:'¿Cuál de los siguientes NO es una señal de alerta de LA/FT?',o:['Un cliente invierte montos consistentes con su perfil de ingresos declarado','Un cliente paga en efectivo frecuentemente por montos elevados','Un cliente nunca aparece y actúa siempre a través de terceros distintos','Un cliente tiene estructura societaria en múltiples jurisdicciones sin propósito aparente'],c:0},
+ {q:'La Recomendación 7 del GAFI se refiere específicamente a:',o:['Lavado de activos en el sector inmobiliario','Sanciones financieras dirigidas relacionadas con la proliferación de ADM','Debida diligencia en operaciones con efectivo','Reportes de operaciones sospechosas'],c:1},
+ {q:'¿Qué ley establece la responsabilidad penal de las personas jurídicas en Chile por delitos como el LA?',o:['Ley N°19.913','Ley N°20.393','Ley N°18.045','NCG N°507'],c:1},
+ {q:'Un gerente pide agilizar el onboarding de un cliente sin completar la DDC. ¿Qué debe hacer el empleado?',o:['Obedecer al gerente','Completar solo la identificación básica','Reportar al Oficial de Cumplimiento independientemente de la jerarquía','Consultar con abogado externo'],c:2},
+ {q:'¿Cuál es un ejemplo de estratificación en el LA?',o:['Depositar efectivo en múltiples sucursales','Realizar múltiples transferencias internacionales a través de sociedades en distintos países','Invertir el dinero en un negocio formal','Declarar ingresos falsos al SII'],c:1},
+ {q:'¿Con qué frecuencia mínima debe actualizarse la información DDC según la Circular N°62?',o:['Mensualmente','Al menos una vez al año o ante cambios relevantes','Cada 3 años','Solo cuando el cliente lo solicita'],c:1},
+ {q:'La DDC Simplificada se puede aplicar cuando:',o:['El cliente es amigo de un directivo de Avante','El cliente presenta bajo riesgo verificado y Avante documenta el criterio utilizado','El monto de inversión es inferior a 100 UF','El cliente tiene más de 5 años de relación'],c:1},
+ {q:'¿A qué organismo pertenecen las 40 Recomendaciones estándar global de prevención de LA/FT/FP?',o:['FMI','ONU','GAFI/FATF','Banco Mundial'],c:2},
+ {q:'Si un cliente se niega a identificar a sus beneficiarios finales, Avante AGF debe:',o:['Continuar si el representante legal está identificado','Rechazar la relación y evaluar si corresponde un ROS','Aplicar DDC simplificada en su lugar','Esperar 30 días'],c:1},
+ {q:'¿Cuál es el porcentaje mínimo de respuestas correctas para aprobar este curso?',o:['60%','70%','80%','90%'],c:1}
+];
+;
+
+// ═══════════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════════
+var CM=0,CS=0,done={0:true},qD={},cD={},aO={};
+var flipped={},opened={},modStars={};
+var totalXP=0,MAX_XP=1300;
+var exam={started:false,submitted:false,ans:{},qs:[],score:0,attempts:0,passed:false};
+var nom='';
+
+function mod(){return MODS[CM];}
+function sl(){return mod().slides[CS];}
+
+// ═══════════════════════════════════════════
+// XP + ESTRELLAS
+// ═══════════════════════════════════════════
+function addXP(pts,msg){
+  totalXP+=pts;
+  var pct=Math.min(Math.round(totalXP/MAX_XP*100),100);
+  var f=document.getElementById('xpfill'),l=document.getElementById('xplbl');
+  if(f)f.style.width=pct+'%';
+  if(l)l.textContent=totalXP+' XP';
+  showToast('+'+pts+' XP',msg||'');
+}
+
+function awardModStars(modId,stars,xp,modName){
+  if(modId===0||modStars[modId])return;
+  modStars[modId]=stars;
+  totalXP+=xp;
+  var pct=Math.min(Math.round(totalXP/MAX_XP*100),100);
+  var f=document.getElementById('xpfill'),l=document.getElementById('xplbl');
+  if(f)f.style.width=pct+'%';
+  if(l)l.textContent=totalXP+' XP';
+  var st=document.getElementById('st'+modId);
+  if(st)st.textContent=' '+'⭐'.repeat(stars);
+  // Show star modal
+  var em=document.getElementById('sm-em'),tt=document.getElementById('sm-ttl');
+  var ms=document.getElementById('sm-mod'),sx=document.getElementById('sm-xp');
+  if(em)em.textContent='⭐'.repeat(stars);
+  var titles=['¡Completado!','¡Bien hecho!','¡Excelente!'];
+  if(tt)tt.textContent=titles[Math.min(stars-1,2)]||'¡Completado!';
+  if(ms)ms.textContent=modName+' — completado';
+  if(sx)sx.textContent='+'+xp+' XP ganados';
+  document.getElementById('star-modal').classList.add('open');
+}
+
+function closeStarModal(){document.getElementById('star-modal').classList.remove('open');}
+
+var toastT=null;
+function showToast(body,sub){
+  var t=document.getElementById('xp-toast');
+  var tb=document.getElementById('t-body'),ts=document.getElementById('t-sub');
+  if(tb)tb.textContent=body;
+  if(ts)ts.textContent=sub;
+  if(t){t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},2600);}
+}
+
+// ═══════════════════════════════════════════
+// INTERACCIÓN OBLIGATORIA
+// ═══════════════════════════════════════════
+var FLIP_REQ={la1:3,ft1:2,fp1:2,ddc:3,pep1:2};
+var ACC_REQ={la2:2,ft2:2,fp2:2,al1:2};
+
+function needsInteraction(){if(EDIT_MODE)return false;
+  var s=sl();if(!s)return false;
+  var k=CM+'-'+CS,t=s.t;
+  if(FLIP_REQ[t]){return (flipped[k]||0)<FLIP_REQ[t];}
+  if(ACC_REQ[t]){return (opened[k]||0)<ACC_REQ[t];}
+  return false;
+}
+
+function lockMsg(){
+  var s=sl();if(!s)return '';
+  var k=CM+'-'+CS,t=s.t;
+  if(FLIP_REQ[t]){
+    var rem=FLIP_REQ[t]-(flipped[k]||0);
+    return '👆 Haz clic en '+rem+' tarjeta'+(rem>1?'s':'')+' más para continuar';
+  }
+  if(ACC_REQ[t]){
+    var rem2=ACC_REQ[t]-(opened[k]||0);
+    return '👆 Abre '+rem2+' sección'+(rem2>1?'es':'')+' más del acordeón para continuar';
+  }
+  return '';
+}
+
+function updNextBtn(){
+  var btn=document.getElementById('bnext');if(!btn)return;
+  var locked=needsInteraction();
+  btn.disabled=locked;
+  var n=document.getElementById('lock-n');
+  if(n){if(locked){n.textContent=lockMsg();n.classList.add('on');}else n.classList.remove('on');}
+}
+
+// ═══════════════════════════════════════════
+// VOZ HUMANA (ElevenLabs + smart fallback)
+// ═══════════════════════════════════════════
+var ELK=localStorage.getItem('el_k')||'',ELV=localStorage.getItem('el_v')||'EXAVITQu4vr4xnSDxMaL';
+var aud=null,spk=false,elFail=false,bestV=null,vReady=false;
+
+function loadV(){
+  if(!window.speechSynthesis)return;
+  var vs=window.speechSynthesis.getVoices();if(!vs.length)return;vReady=true;
+  var pat=[/Elvira/i,/Helena/i,/Sabina/i,/Paulina/i,/Mónica|Monica/i,/Marisol/i,/Luciana/i,/Alejandra/i,/Jorge/i,/Enrique/i,/Diego/i,/Google.*es|es.*Google/i,/Microsoft.*es|es.*Microsoft/i];
+  var esV=vs.filter(function(v){return /^es/i.test(v.lang)||/spanish|español/i.test(v.name);});
+  var net=esV.filter(function(v){return !v.localService;}),loc=esV.filter(function(v){return v.localService;}),all=net.concat(loc);
+  for(var i=0;i<pat.length;i++){var f=all.find(function(v){return pat[i].test(v.name);});if(f){bestV=f;return;}}
+  if(all.length)bestV=all[0];
+}
+if(window.speechSynthesis){window.speechSynthesis.onvoiceschanged=loadV;loadV();setTimeout(loadV,600);}
+function pickV(el,vid){document.querySelectorAll('.vopt').forEach(function(d){d.classList.remove('sel');});el.classList.add('sel');document.getElementById('elvid').value=vid;}
+function openMod(){document.getElementById('elkey').value=ELK;document.getElementById('vmod').classList.add('open');}
+function closeMod(){document.getElementById('vmod').classList.remove('open');}
+function saveV(){ELK=document.getElementById('elkey').value.trim();ELV=document.getElementById('elvid').value;elFail=false;localStorage.setItem('el_k',ELK);localStorage.setItem('el_v',ELV);closeMod();updBadge();setVS('idle');if(ELK)setLbl('✅ Voz humana ElevenLabs activada');}
+function updBadge(){var b=document.getElementById('vbadge');if(!b)return;if(ELK&&!elFail){b.textContent='🎙 Voz humana activa';b.className='vbadge el';}else{b.textContent='Voz sistema';b.className='vbadge sys';}}
+
+async function useEL(txt){
+  setVS('loading');
+  try{
+    var r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+ELV+'/stream',{method:'POST',headers:{'xi-api-key':ELK,'Content-Type':'application/json','Accept':'audio/mpeg'},body:JSON.stringify({text:txt,model_id:'eleven_multilingual_v2',voice_settings:{stability:0.38,similarity_boost:0.88,style:0.32,use_speaker_boost:true}})});
+    if(!r.ok){var e={};try{e=await r.json();}catch(x){}throw new Error((e.detail&&e.detail.message)||'HTTP '+r.status);}
+    var blob=await r.blob(),url=URL.createObjectURL(blob);
+    aud=new Audio(url);aud.playbackRate=parseFloat(document.getElementById('vspd').value);
+    aud.onplay=function(){setVS('playing');};aud.onended=function(){setVS('idle');URL.revokeObjectURL(url);};aud.onerror=function(){setVS('idle');URL.revokeObjectURL(url);};aud.play();
+  }catch(err){elFail=true;setLbl('⚠️ ElevenLabs no disponible — usando voz del sistema');setTimeout(function(){useBR(sl()&&sl().v||'');},350);}
+}
+function useBR(txt){
+  if(!window.speechSynthesis){setVS('idle');return;}if(!vReady)loadV();
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(txt);u.lang=bestV?bestV.lang:'es-ES';u.rate=parseFloat(document.getElementById('vspd').value)*0.95;u.pitch=1.02;u.volume=1;if(bestV)u.voice=bestV;
+  u.onstart=function(){setVS('playing');};u.onend=u.onerror=function(){setVS('idle');};
+  window.speechSynthesis.speak(u);
+}
+async function togVoz(){if(spk){stopVoz();return;}var s=sl();if(!s||s.t==='exam'||!s.v)return;if(ELK&&!elFail)await useEL(s.v);else useBR(s.v);}
+function stopVoz(){if(window.speechSynthesis)window.speechSynthesis.cancel();if(aud){aud.pause();aud.currentTime=0;aud=null;}setVS('idle');}
+function setVS(s){
+  spk=(s==='playing');
+  var btn=document.getElementById('vbtn'),wav=document.getElementById('vwav'),av=document.getElementById('vav');
+  if(s==='playing'){btn.textContent='⏸';wav.classList.add('on');av.classList.add('on');setLbl('▶ Reproduciendo…');}
+  else if(s==='loading'){btn.textContent='⏳';wav.classList.remove('on');av.classList.remove('on');setLbl('Generando voz humana…');}
+  else{btn.textContent='▶';wav.classList.remove('on');av.classList.remove('on');setLbl(ELK&&!elFail?'🎙️ Voz humana activa — clic ▶':'Clic en ▶ para escuchar — doble clic 🎙️ para voz humana');}
+}
+function setLbl(t){var e=document.getElementById('vlbl');if(e)e.textContent=t;}
+document.getElementById('vav').addEventListener('dblclick',openMod);
+document.getElementById('vav').addEventListener('contextmenu',function(e){e.preventDefault();openMod();});
+document.getElementById('vmod').addEventListener('click',function(e){if(e.target===this)closeMod();});
+
+// ═══════════════════════════════════════════
+// NAVEGACIÓN
+// ═══════════════════════════════════════════
+function jmp(id){if(!EDIT_MODE&&!done[id]&&id>0&&!done[id-1])return;CM=id;CS=0;done[id]=true;stopVoz();render();}
+function updNom(el){
+  nom=el.value.trim();
+  var w=document.getElementById('nom-warn');
+  if(nom.length>0){
+    el.classList.add('ok');
+    if(w)w.classList.remove('show');
+  } else {
+    el.classList.remove('ok');
+  }
+}
+function nxt(){
+  // Block if on hero slide and name is empty
+  if(CM===0&&CS===0&&nom.trim()===''){ 
+    var inp=document.getElementById('innom');
+    var w=document.getElementById('nom-warn');
+    if(inp){inp.classList.remove('ok');inp.focus();inp.style.animation='shake .3s';setTimeout(function(){inp.style.animation='';},300);}
+    if(w)w.classList.add('show');
+    return;
+  }
+  if(needsInteraction()){
+    var n=document.getElementById('lock-n');
+    if(n){n.textContent=lockMsg();n.classList.add('on');}
+    var btn=document.getElementById('bnext');
+    if(btn){btn.style.transform='translateX(-5px)';setTimeout(function(){btn.style.transform='translateX(5px)';setTimeout(function(){btn.style.transform='';},100);},100);}
+    return;
+  }
+  var ss=mod().slides;
+  if(CS<ss.length-1){CS++;}else if(CM<MODS.length-1){CM++;CS=0;done[CM]=true;}
+  stopVoz();render();
+}
+function prev(){if(CS>0)CS--;else if(CM>0){CM--;CS=MODS[CM].slides.length-1;}stopVoz();render();}
+
+// ═══════════════════════════════════════════
+// INTERACCIONES
+// ═══════════════════════════════════════════
+function flip(el){
+  var k=CM+'-'+CS,was=el.classList.contains('fl');
+  el.classList.toggle('fl');
+  if(!was){
+    flipped[k]=(flipped[k]||0)+1;
+    var ck=el.querySelector('.fc-ck');if(ck)ck.textContent='✓';
+    updNextBtn();
+    if(flipped[k]===1)addXP(5,'¡Tarjeta explorada!');
+  }
+}
+function togA(id){
+  aO[id]=!aO[id];
+  var hd=document.getElementById('ah'+id),bd=document.getElementById('ab'+id);
+  if(hd)hd.classList.toggle('open',aO[id]);
+  if(bd)bd.classList.toggle('open',aO[id]);
+  if(aO[id]){
+    var k=CM+'-'+CS;
+    opened[k]=(opened[k]||0)+1;
+    var ck=document.getElementById('ack'+id);if(ck)ck.classList.add('on');
+    updNextBtn();
+    if(opened[k]===1)addXP(5,'¡Sección explorada!');
+  }
+}
+function ansQ(el,qid,idx,ok){
+  if(qD[qid])return;
+  var first=!qD[qid+'_t'];
+  qD[qid]={idx:idx,ok:ok,first:first};
+  if(!ok)qD[qid+'_t']=true;
+  if(ok&&first)addXP(20,'¡Correcto a la primera! +20 XP');
+  else if(ok)addXP(10,'¡Correcto! +10 XP');
+  el.closest('.qopts').querySelectorAll('.qo').forEach(function(o){o.style.pointerEvents='none';});
+  el.classList.add(ok?'ok':'bad');
+  var fb=document.getElementById('qf'+qid),s=sl();
+  if(fb){fb.style.display='block';fb.style.background=ok?'#dcfce7':'#fee2e2';fb.style.color=ok?'#166534':'#991b1b';fb.textContent=(ok?'✅ Correcto. ':'❌ Incorrecto. ')+s.e;}
+}
+function ansC(el,cid,idx,ok){
+  if(cD[cid])return;cD[cid]={idx:idx,ok:ok};
+  el.closest('.copts').querySelectorAll('.co').forEach(function(o){o.style.pointerEvents='none';});
+  el.classList.add(ok?'ok':'bad');
+  if(ok)addXP(15,'¡Caso resuelto! +15 XP');
+  var fb=document.getElementById('cf'+cid),s=sl();
+  if(fb){fb.style.display='block';fb.textContent=(ok?'✅ Correcto. ':'❌ Incorrecto. ')+s.e;}
+}
+
+// ═══════════════════════════════════════════
+// EXAMEN
+// ═══════════════════════════════════════════
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5;});}
+function startEx(){exam={started:true,submitted:false,ans:{},qs:shuf(AQ),score:0,attempts:exam.attempts,passed:false};render();}
+function selO(qi,oi){if(exam.submitted)return;exam.ans[qi]=oi;document.querySelectorAll('.eq'+qi).forEach(function(e){e.classList.remove('sel');});var el=document.getElementById('eo'+qi+'_'+oi);if(el)el.classList.add('sel');}
+function subEx(){
+  var a=Object.keys(exam.ans).length;if(a<exam.qs.length){alert('Faltan '+(exam.qs.length-a)+' preguntas.');return;}
+  var ok=0;exam.qs.forEach(function(q,i){if(exam.ans[i]===q.c)ok++;});
+  exam.score=Math.round(ok/exam.qs.length*100);exam.passed=exam.score>=70;exam.submitted=true;exam.attempts++;
+  if(exam.passed){
+    done[7]=true;
+    var xpE=exam.score>=90?300:exam.score>=80?200:100;
+    var st=exam.score>=90?3:exam.score>=80?2:1;
+    awardModStars(7,st,xpE,'Evaluación Final');
+  }
+  render();
+}
+function retEx(){if(exam.attempts<2)startEx();}
+
+// ═══════════════════════════════════════════
+// HELPERS DE RENDER
+// ═══════════════════════════════════════════
+function xe(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function hl(tp,html){return '<div class="hl '+tp+'">'+html+'</div>';}
+function hint(cls,ic,main,sub){return '<div class="hint '+cls+'"><span class="hint-ic">'+ic+'</span><div><div>'+main+'</div><div class="hint-sub">'+sub+'</div></div></div>';}
+function dk(icon,txt){return '<div class="dk-h"><span class="dk-h-ic">'+icon+'</span><div class="dk-h-txt">'+txt+'</div></div>';}
+
+function fcard(ic,fr,bk,c1,c2,b1,b2){
+  c1=c1||'#192936';c2=c2||'#243d52';b1=b1||'#FF3D45';b2=b2||'#e02d35';
+  return '<div class="fc" onclick="flip(this)"><div class="fc-ck"></div><div class="fi">'
+    +'<div class="ff" style="background:linear-gradient(135deg,'+c1+','+c2+')"><div class="ffi">'+ic+'</div><div class="ffl">'+fr+'</div><div class="ffh">👆 Clic para ver</div></div>'
+    +'<div class="fb" style="background:linear-gradient(135deg,'+b1+','+b2+')"><div class="fbt">'+fr+'</div><div class="fbd">'+bk+'</div></div>'
+    +'</div></div>';
+}
+function aitem(id,tit,cont){
+  return '<div class="acsp"><div class="achd" id="ah'+id+'" onclick="togA(\'' +id+ '\')">'
+    +tit+'<div style="display:flex;align-items:center;gap:5px"><span class="acc-ck" id="ack'+id+'">&#10003;</span><div class="aci">&#9660;</div></div></div>'
+    +'<div class="acbd" id="ab'+id+'">'+cont+'</div></div>';
+}
+
+function srow(n,t,d){return '<div class="srow"><div class="snum">'+n+'</div><div><div class="stit">'+t+'</div><div class="sdsc">'+d+'</div></div></div>';}
+
+// ─── SVG ILLUSTRATIONS ───────────────────────────────────────
+function svgLA(){
+  return '<div class="illus"><svg viewBox="0 0 480 105" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px">'
+  +'<defs><marker id="ar" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#94a3b8"/></marker></defs>'
+  +'<rect x="8" y="20" width="118" height="58" rx="9" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>'
+  +'<text x="67" y="44" text-anchor="middle" font-size="17">📥</text>'
+  +'<text x="67" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">COLOCACIÓN</text>'
+  +'<text x="67" y="72" text-anchor="middle" font-size="8.5" fill="#b91c1c">Entra al sistema</text>'
+  +'<line x1="126" y1="49" x2="162" y2="49" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>'
+  +'<rect x="164" y="20" width="148" height="58" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>'
+  +'<text x="238" y="44" text-anchor="middle" font-size="17">🌀</text>'
+  +'<text x="238" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">ESTRATIFICACIÓN</text>'
+  +'<text x="238" y="72" text-anchor="middle" font-size="8.5" fill="#b45309">Oscurece el origen</text>'
+  +'<line x1="312" y1="49" x2="348" y2="49" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>'
+  +'<rect x="350" y="20" width="122" height="58" rx="9" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>'
+  +'<text x="411" y="44" text-anchor="middle" font-size="17">✅</text>'
+  +'<text x="411" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">INTEGRACIÓN</text>'
+  +'<text x="411" y="72" text-anchor="middle" font-size="8.5" fill="#15803d">Vuelve "limpio"</text>'
+  +'<text x="240" y="98" text-anchor="middle" font-size="8.5" fill="#94a3b8">⚠️ Avante AGF es vulnerable especialmente en la etapa de Integración</text>'
+  +'</svg></div>';
+}
+function svgDDC(){
+  return '<div class="illus"><svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;display:block;margin:0 auto">'
+  +'<polygon points="160,8 305,128 15,128" fill="#f0f9ff" stroke="#3b82f6" stroke-width="1.5"/>'
+  +'<line x1="105" y1="88" x2="215" y2="88" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3,2"/>'
+  +'<line x1="130" y1="50" x2="190" y2="50" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3,2"/>'
+  +'<text x="160" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">🔒 Reforzada</text>'
+  +'<text x="160" y="45" text-anchor="middle" font-size="8" fill="#3b82f6">PEP · Alto riesgo</text>'
+  +'<text x="160" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">📋 Básica</text>'
+  +'<text x="160" y="82" text-anchor="middle" font-size="8" fill="#0284c7">Mayoría de clientes</text>'
+  +'<text x="160" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">🔍 Simplificada</text>'
+  +'<text x="160" y="120" text-anchor="middle" font-size="8" fill="#0369a1">Bajo riesgo verificado</text>'
+  +'<text x="160" y="142" text-anchor="middle" font-size="8.5" fill="#6b7280">Beneficiario Final: persona natural con ≥10% del capital</text>'
+  +'</svg></div>';
+}
+function svgSanciones(){
+  return '<div class="illus"><svg viewBox="0 0 440 95" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px">'
+  +'<rect x="5" y="8" width="95" height="68" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>'
+  +'<text x="52" y="34" text-anchor="middle" font-size="16">🇺🇳</text>'
+  +'<text x="52" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">ONU / CSNU</text>'
+  +'<text x="52" y="65" text-anchor="middle" font-size="8" fill="#b91c1c">Obligatoria</text>'
+  +'<rect x="115" y="8" width="95" height="68" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>'
+  +'<text x="162" y="34" text-anchor="middle" font-size="16">🇺🇸</text>'
+  +'<text x="162" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">OFAC SDN</text>'
+  +'<text x="162" y="65" text-anchor="middle" font-size="8" fill="#b91c1c">Obligatoria</text>'
+  +'<rect x="225" y="8" width="95" height="68" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>'
+  +'<text x="272" y="34" text-anchor="middle" font-size="16">🇪🇺</text>'
+  +'<text x="272" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">EU List</text>'
+  +'<text x="272" y="65" text-anchor="middle" font-size="8" fill="#b91c1c">Obligatoria</text>'
+  +'<rect x="335" y="8" width="100" height="68" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>'
+  +'<text x="385" y="34" text-anchor="middle" font-size="16">🇨🇱</text>'
+  +'<text x="385" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">UAF Chile</text>'
+  +'<text x="385" y="65" text-anchor="middle" font-size="8" fill="#b91c1c">Obligatoria</text>'
+  +'<text x="220" y="90" text-anchor="middle" font-size="8.5" fill="#94a3b8">Revisar las 4 listas antes de todo onboarding</text>'
+  +'</svg></div>';
+}
+function svgPEP(){
+  return '<div class="illus" style="padding:8px 0 4px"><svg viewBox="0 0 560 185" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;display:block;margin:0 auto">'
+  +'<!-- base line -->'
+  +'<line x1="40" y1="95" x2="520" y2="95" stroke="#e9ecef" stroke-width="3"/>'
+  +'<!-- HITO 1: Asume cargo — labels arriba bien separados -->'
+  +'<circle cx="40" cy="95" r="10" fill="#394A58"/>'
+  +'<text x="40" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#394A58">Asume</text>'
+  +'<text x="40" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#394A58">cargo</text>'
+  +'<!-- línea vertical hito 1 -->'
+  +'<line x1="40" y1="50" x2="40" y2="83" stroke="#394A58" stroke-width="1" stroke-dasharray="3,2"/>'
+  +'<!-- BARRA activo -->'
+  +'<rect x="55" y="81" width="250" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>'
+  +'<text x="180" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">PEP activo durante el cargo</text>'
+  +'<!-- HITO 2: Cesa funciones -->'
+  +'<circle cx="305" cy="95" r="10" fill="#f59e0b"/>'
+  +'<text x="305" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Cesa</text>'
+  +'<text x="305" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">funciones</text>'
+  +'<!-- línea vertical hito 2 -->'
+  +'<line x1="305" y1="50" x2="305" y2="83" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>'
+  +'<!-- BARRA aún es PEP -->'
+  +'<rect x="320" y="81" width="170" height="28" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,3"/>'
+  +'<text x="405" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Aún es PEP</text>'
+  +'<!-- HITO 3: Deja de ser PEP -->'
+  +'<circle cx="490" cy="95" r="10" fill="#22c55e"/>'
+  +'<text x="497" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Deja de</text>'
+  +'<text x="497" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">ser PEP</text>'
+  +'<!-- línea vertical hito 3 -->'
+  +'<line x1="490" y1="50" x2="490" y2="83" stroke="#22c55e" stroke-width="1" stroke-dasharray="3,2"/>'
+  +'<!-- Flecha período + etiqueta — DEBAJO de las barras -->'
+  +'<line x1="322" y1="122" x2="488" y2="122" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,2"/>'
+  +'<polygon points="318,122 326,118 326,126" fill="#ef4444"/>'
+  +'<polygon points="492,118 500,122 492,126" fill="#ef4444"/>'
+  +'<text x="405" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#ef4444">≥ 1 año (Art. h.1 Circular N°62)</text>'
+  +'<!-- Nota asociación — bien abajo -->'
+  +'<text x="280" y="168" text-anchor="middle" font-size="10.5" fill="#6b7280">👪 Cónyuge, conviviente civil, abuelos/as, nietos/as y hermanos/as también son PEP por Asociación (Art. h.2)</text>'
+  +'</svg></div>';
+}
+function svgProtocolo(){
+  return '<div class="illus"><svg viewBox="0 0 430 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:430px">'
+  +'<defs><marker id="ar2" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#94a3b8"/></marker></defs>'
+  +'<rect x="4" y="14" width="82" height="52" rx="8" fill="#f8fafc" stroke="#e9ecef" stroke-width="1.5"/>'
+  +'<text x="45" y="37" text-anchor="middle" font-size="17">📝</text>'
+  +'<text x="45" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#192936">1. Documentar</text>'
+  +'<line x1="86" y1="40" x2="103" y2="40" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar2)"/>'
+  +'<rect x="105" y="14" width="82" height="52" rx="8" fill="#f8fafc" stroke="#e9ecef" stroke-width="1.5"/>'
+  +'<text x="146" y="37" text-anchor="middle" font-size="17">🔍</text>'
+  +'<text x="146" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#192936">2. Analizar</text>'
+  +'<line x1="187" y1="40" x2="204" y2="40" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar2)"/>'
+  +'<rect x="206" y="14" width="92" height="52" rx="8" fill="#f8fafc" stroke="#e9ecef" stroke-width="1.5"/>'
+  +'<text x="252" y="37" text-anchor="middle" font-size="17">📤</text>'
+  +'<text x="252" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#192936">3. Escalar O.C.</text>'
+  +'<line x1="298" y1="40" x2="315" y2="40" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar2)"/>'
+  +'<rect x="317" y="14" width="108" height="52" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>'
+  +'<text x="371" y="37" text-anchor="middle" font-size="17">⚖️</text>'
+  +'<text x="371" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#166534">4. O.C. decide ROS</text>'
+  +'</svg></div>';
+}
+
+// ═══════════════════════════════════════════
+// MINI RESUMEN
+// ═══════════════════════════════════════════
+function renderResumen(s){
+  var o='<div class="resumen"><div class="res-hd">'
+    +'<div class="res-ic">📌</div>'
+    +'<div><div class="res-ttl">'+s.title+'</div><div class="res-sub">3 ideas clave antes de continuar</div></div>'
+    +'</div><div class="res-items">';
+  s.items.forEach(function(item,i){
+    o+='<div class="ri"><div class="ri-n">'+(i+1)+'</div><div class="ri-t">'+item+'</div></div>';
+  });
+  o+='</div><div class="res-xp"><span>🎯 Al completar este módulo:</span>'
+    +'<span class="res-xps">+'+s.xp+' XP</span>'
+    +'<span>y hasta ⭐⭐⭐</span></div></div>';
+  // Auto-award stars
+  var modId=s.mod;
+  if(!modStars[modId]&&modId>0&&modId<7){
+    var qMap={1:'q1',2:'q2',3:'q3',4:'q4'};
+    var qid=qMap[modId];
+    var stars=2;
+    if(qid){
+      if(qD[qid]&&qD[qid].ok&&qD[qid].first)stars=3;
+      else if(qD[qid]&&qD[qid].ok)stars=2;
+      else stars=1;
+    } else {
+      stars=3; // mods 0,5 (no single quiz)
+    }
+    setTimeout(function(){awardModStars(modId,stars,s.xp,MODS[modId].name);},500);
+  }
+  return o;
+}
+
+// ═══════════════════════════════════════════
+// RENDER DE SLIDES
+// ═══════════════════════════════════════════
+function renderSlide(){
+  var s=sl();if(!s)return '';
+  var t=s.t,o='';
+
+  if(t==='res')return renderResumen(s);
+
+  if(t==='hero'){
+    o='<div class="hcard"><div class="eye">Avante AGF · 2026</div><div class="httl">Prevención de LA/CFT/FP</div><div class="hsub">Curso obligatorio para todos los colaboradores de Avante Administradora General de Fondos S.A.</div>'
+     +'<div class="pills"><span class="pill">⏱ 60 min aprox.</span><span class="pill">📋 6 módulos</span><span class="pill">🎓 Certificado</span><span class="pill">⭐ Sistema XP</span></div></div>'
+     +'<div class="nbox"><label>Tu nombre completo (aparecerá en el certificado) <span style="color:#FF585F">*</span></label><input type="text" id="innom" placeholder="Ej: María González Pérez" value="'+xe(nom)+'" oninput="updNom(this)"><div class="nom-warn" id="nom-warn">⚠️ Debes ingresar tu nombre completo para continuar.</div></div>'
+     +'<div class="wg"><div class="wc"><div class="wci">⚖️</div><h4>Base normativa</h4><p>Ley 19.913 · Circular UAF N°62 · NCG CMF · GAFI</p></div>'
+     +'<div class="wc"><div class="wci">🏦</div><h4>Sujeto obligado</h4><p>Avante AGF tiene obligaciones específicas ante la UAF desde junio 2025</p></div>'
+     +'<div class="wc"><div class="wci">⭐</div><h4>Sistema XP</h4><p>Gana puntos y estrellas respondiendo correctamente a la primera</p></div>'
+     +'<div class="wc"><div class="wci">📜</div><h4>Evaluación</h4><p>25 preguntas · Nota mínima 70% · 2 intentos</p></div></div>';
+  }
+  if(t==='norm'){
+    o='<div class="eye">Módulo 0 · Marco Normativo</div><div class="ttl">Base legal del programa ALA/CFT/FP</div>'
+     +'<div class="intro">El conjunto de leyes, circulares y estándares internacionales que regulan las obligaciones de Avante AGF en materia de prevención de LA/CFT/FP.</div>'
+     +'<ul class="dl">'
+     +'<li><span class="li-ic">⚖️</span><div><strong>Ley N°19.913</strong> — Crea la UAF y establece la obligación de reportar operaciones sospechosas en Chile</div></li>'
+     +'<li><span class="li-ic">🏛️</span><div><strong>Ley N°20.393</strong> — Responsabilidad penal de personas jurídicas por LA, FT, cohecho y receptación</div></li>'
+     +'<li><span class="li-ic">📋</span><div><strong>Circular UAF N°62</strong> — Vigente desde el 1 junio 2025. Consolida y deroga 24 circulares anteriores</div></li>'
+     +'<li><span class="li-ic">📊</span><div><strong>NCG N°507 y N°510 (CMF)</strong> — Gobernanza, gestión de riesgos y cumplimiento</div></li>'
+     +'<li><span class="li-ic">🌐</span><div><strong>Recomendaciones GAFI/FATF</strong> — 40 recomendaciones estándar internacional, especialmente R.7</div></li>'
+     +'<li><span class="li-ic">🇺🇳</span><div><strong>Resoluciones CSNU</strong> — RCSNU 1267, 1373, 2231 — Listas de sanciones internacionales</div></li>'
+     +'</ul>'
+     
+     +hl('success','<strong>✅ Este curso cumple el Art. L.1 de la Circular N°62.</strong> Los sujetos obligados deben capacitar a todos sus colaboradores al menos una vez al año (Art. L.1), dejando constancia de la modalidad, fecha y asistentes (Art. L.2). Tu certificado es el respaldo documental.')
+     +dk('📋','La <strong>Circular UAF N°62</strong> (vigente desde junio 2025) es el marco normativo principal. Consolida 24 circulares anteriores en un solo documento.');
+  
+     +hl('success','<strong>✅ Este curso cumple el Art. L.1 de la Circular N°62.</strong> Los sujetos obligados deben capacitar al personal al menos una vez al año. Tu certificado es el respaldo documental (Art. L.2).')
+     +'<div class="siglas-box"><strong>Siglas:</strong> UAF = Unidad de Análisis Financiero · CMF = Comisión para el Mercado Financiero · LA = Lavado de Activos · FT = Financiamiento del Terrorismo · FP = Financiamiento de la Proliferación · ROS = Reporte de Operación Sospechosa · NCG = Norma de Carácter General · GAFI = Grupo de Acción Financiera Internacional · FATF = Financial Action Task Force (nombre en inglés del GAFI) · CSNU = Consejo de Seguridad de la ONU</div>'
+     +dk('📋','La <strong>Circular UAF N°62</strong> (vigente desde junio 2025) es el marco normativo principal. Consolida 24 circulares anteriores en un solo documento.');
+  }
+  if(t==='la1'){
+    o='<div class="eye">Módulo 1 · Lavado de Activos</div><div class="ttl">¿Qué es el Lavado de Activos?</div>'
+     +'<div class="intro">El proceso mediante el cual se intenta dar apariencia legítima a fondos de origen ilícito, como el narcotráfico o la corrupción, introduciéndolos al sistema financiero formal.</div>'
+     +'<div class="la-section-ttl">Las 3 etapas del Lavado de Activos</div>'
+     +svgLA()
+     +hint('flip','👆','Haz clic en cada tarjeta para ver su definición','Un ✓ verde confirmará cada tarjeta que hayas explorado')
+     +'<div class="fg la-etapas">'
+     +fcard('📥','Colocación','El dinero ilícito ingresa al sistema financiero. Ej: depósitos fraccionados (smurfing), casinos, negocios en efectivo')
+     +fcard('🌀','Estratificación','Múltiples transacciones para oscurecer el origen. Ej: transferencias internacionales, shell companies en distintos países')
+     +fcard('✅','Integración','El dinero vuelve a la economía formal aparentemente limpio. Ej: inversión en fondos de inversión o bienes raíces')
+     +'</div>'
+     +'<div class="la-section-ttl" style="margin-top:16px">Obligaciones de reporte de Avante AGF</div>'
+     +'<div class="la-section-sub">Avante AGF está obligada a reportar a la UAF dos tipos de operaciones especiales. Haz clic en cada tarjeta para ver los detalles.</div>'
+     +'<div class="fg la-oblig">'
+     +fcard('📋','ROS — Reporte de Operación Sospechosa','Reportar a la UAF <strong>en el menor tiempo posible</strong> toda operación sospechosa (Art. C, c.4). Documentar y conservar 5 años aunque no se envíe (Art. C, c.8).')
+     +fcard('💵','ROE — Reporte de Operación en Efectivo','Operaciones en efectivo superiores a <strong>USD 10.000</strong> o su equivalente en pesos. Incluye depósitos en cuentas propias de Avante AGF. Periodicidad: mensual, trimestral o semestral según el sector (Art. D, d.1)')
+     +'</div>'
+     
+     +'<div class="siglas-box"><strong>Siglas:</strong> ROE = Reporte de Operación en Efectivo · UF = Unidad de Fomento</div>'
+     +'<div class="dk-h"><span class="dk-h-ic">⚠️</span><div class="dk-h-txt">Los fondos de inversión son especialmente atractivos en la etapa de <strong>Integración</strong>. Avante AGF es la última línea de defensa antes de que el dinero quede aparentemente limpio.</div></div>'
+     +'<div class="lock-n" id="lock-n"></div>';
+  }
+  if(t==='la2'){
+    o='<div class="eye">Módulo 1 · ENR-LA y Obligaciones</div><div class="ttl">Riesgos en Chile y Obligaciones de Avante AGF</div>'
+     +'<div class="intro">La Evaluación Nacional de Riesgo de LA (ENR-LA) identifica las principales amenazas de lavado que afectan a Chile y a los sujetos obligados como Avante AGF.</div>'
+     +'<table class="tbl"><tr><th>Amenaza</th><th>Descripción</th></tr>'
+     +'<tr><td><strong>Tráfico de drogas</strong></td><td>Principal fuente de activos ilícitos. Chile: país de tránsito, consumo y producción incipiente</td></tr>'
+     +'<tr><td><strong>Estafa y fraudes</strong></td><td>Fraudes cibernéticos, piramidales y robo de identidad</td></tr>'
+     +'<tr><td><strong>Corrupción</strong></td><td>Uso frecuente de testaferros y estructuras jurídicas complejas</td></tr>'
+     +'<tr><td><strong>Contrabando</strong></td><td>Cigarrillos, metales preciosos y electrónicos en macrozona norte</td></tr></table>'
+     +hint('acc','👆','Haz clic en cada sección para expandir el contenido','Presta especial atención al Riesgo 2 y a las Obligaciones de Avante AGF')
+     +'<div class="accw">'
+     +aitem('r1','🛃 Riesgo 1: Fronteras','Narcotraficantes y contrabandistas usan nuestras fronteras para cruzar dinero ilícito. Pasos no habilitados en la macrozona norte son especialmente vulnerables.')
+     +aitem('r2','🏢 Riesgo 2: Personas jurídicas — Relevante para Avante AGF','Empresas se utilizan para blanquear fondos de corrupción y estafa.\n\nEste riesgo afecta directamente a Avante AGF: los fondos de inversión son vehículos preferidos en la etapa de integración del LA.')
+     +aitem('r3','🏭 Riesgo 3: Zonas francas','Las zonas francas son utilizadas para mezclar dinero ilícito aprovechando la menor fiscalización del comercio exterior.')
+     +aitem('r4','💣 Financiamiento del Terrorismo','El FT consiste en proveer fondos para actos terroristas, independientemente de si son lícitos o ilícitos (Art. 10, Ley N°21.732).\n\nDiferencia clave: los fondos pueden ser de origen completamente legal.\n\n3 riesgos en Chile:\n• Uso de OSFL para canalizar donaciones\n• Vulneración de fronteras transportando dinero\n• Uso de activos virtuales y nuevos medios de pago')
+     +aitem('r5','📋 Obligaciones principales de Avante AGF','• DDC con actualización anual\n• ROS en el menor tiempo posible (Art. C, c.4), documentado y conservado 5 años\n• ROE para operaciones en efectivo que superen USD 10.000 o su equivalente en pesos chilenos\n• Manual de Prevención actualizado cada 2 años\n• Registros permanentes por 5 años\n• Prohibición absoluta de Tipping Off\n• Informar cambios a la UAF en 10 días hábiles')
+     +'</div>'
+     +'<div class="siglas-box"><strong>Siglas:</strong> ENR-LA = Evaluación Nacional de Riesgo de Lavado de Activos</div>'
+     +dk('🛃','Uno de los riesgos para Avante AGF es el uso de <strong>personas jurídicas</strong> para blanquear fondos. Los fondos de inversión son el vehículo preferido en la etapa de Integración.')
+     +'<div class="lock-n" id="lock-n"></div>';
+  }
+  if(t==='circ'){
+    o='<div class="eye">Módulo 1 · Circular N°62</div><div class="ttl">Novedades Circular N°62</div>'
+     +'<div class="intro">La Circular N°62 unifica toda la normativa UAF anterior en un solo documento vigente desde junio 2025. Introduce cambios importantes en ROS, ROE, el Manual de Prevención y el perfil del Oficial de Cumplimiento.</div>'
+     +'<div class="steps">'
+     +srow('01','ROS estructurado y documentado','El análisis debe ser estructurado. Conservar registro de todos los casos analizados por 5 años, aunque no se hayan enviado como ROS.')
+     +srow('02','ROE ampliado','Los depósitos en efectivo en cuentas bancarias propias de Avante AGF también deben reportarse en el ROE.')
+     +srow('03','Manual de Prevención','Actualizarse al menos cada 2 años. Aprobado por la más alta instancia directiva. Distribuido a todas las personas trabajadoras.')
+     +srow('04','Oficial de Cumplimiento','Debe detentar un cargo de alta responsabilidad. La UAF NO aceptará personas condenadas por LA/FT ni exfuncionarios UAF recientes.')
+     +'</div>'
+     +hl('success','<strong>✅ Cumplimiento (Art. L.1 y L.2):</strong> Al completar este curso, Avante AGF cumple la obligación de capacitación anual. Se debe dejar constancia de la modalidad, fecha y nombre de todos los asistentes, incluido el Oficial de Cumplimiento.')
+     
+     +dk('📅','El análisis de ROS debe documentarse y conservarse <strong>5 años</strong>, aunque no se haya enviado a la UAF. Esta obligación aplica desde junio 2025.');
+  
+     +dk('📅','El análisis de ROS debe documentarse y conservarse <strong>5 años</strong>, aunque no se haya enviado a la UAF. Esta obligación aplica desde junio 2025.');
+  }
+  if(t==='fp1'){
+    o='<div class="eye">Módulo 2 · Financiamiento de la Proliferación</div><div class="ttl">Financiamiento de la Proliferación de ADM</div>'
+     +'<div class="intro">El Financiamiento de la Proliferación (FP) consiste en proveer recursos para la fabricación, adquisición o uso de armas nucleares, químicas, biológicas o radiológicas. A diferencia del LA, los fondos pueden ser de origen completamente lícito.</div>'
+     +hint('flip','👆','Haz clic en cada tarjeta para ver su definición','Un ✓ verde confirmará cada tarjeta explorada')
+     +'<div class="fg fp-cards">'
+     +fcard('⚛️','Proliferación ADM','Expansión de armas nucleares, químicas, biológicas o radiológicas y sus sistemas de lanzamiento','#3b0764','#6d28d9','#5b21b6','#7c3aed')
+     +fcard('🌐','SDN List (OFAC)','Lista del Tesoro de EE.UU. de personas y entidades con las que está prohibido operar. Muy amplia y actualizada frecuentemente.','#3b0764','#6d28d9','#5b21b6','#7c3aed')
+     +fcard('❄️','Congelamiento sin Demora','Obligación inmediata de bloquear activos de un designado en listas ONU, sin previo aviso al cliente ni instrucción previa de la autoridad','#3b0764','#6d28d9','#5b21b6','#7c3aed')
+     +fcard('🚨','SFD','Sanciones Financieras Dirigidas: medidas restrictivas sobre individuos o entidades designadas internacionalmente','#3b0764','#6d28d9','#5b21b6','#7c3aed')
+     +'</div>'
+     +hl('danger','<strong>Ante coincidencia con listas ONU:</strong> Congelar inmediatamente sin avisar al cliente. No se necesita instrucción previa de la CMF ni de la UAF.')
+     
+     +'<div class="siglas-box"><strong>Siglas:</strong> ADM = Armas de Destrucción Masiva · SDN = Specially Designated Nationals (lista de OFAC) · SFD = Sanciones Financieras Dirigidas</div>'
+     +dk('⚛️','A diferencia del LA, el FP <strong>no requiere fondos ilícitos</strong>. Una empresa completamente legítima puede financiar proliferación sin saberlo al operar con una contraparte sancionada.')
+     +'<div class="lock-n" id="lock-n"></div>';
+  }
+  if(t==='fp2'){
+    o='<div class="eye">Módulo 2 · Sanciones y Congelamiento</div><div class="ttl">Sanciones internacionales y obligación de congelar</div>'
+     +'<div class="intro">Las Sanciones Financieras Dirigidas (SFD) son medidas que prohíben operar con personas o entidades designadas por organismos internacionales. Ante una coincidencia, la obligación de congelar es inmediata y no requiere instrucción previa.</div>'
+     +svgSanciones()
+     +hint('acc','👆','Haz clic en cada sección para expandir el contenido','Avante AGF debe revisar las 4 listas antes de todo onboarding')
+     +'<div class="accw">'
+     +aitem('s1','🇺🇳 ONU — CSNU','Listas RCSNU 1267, 1373, 2231.\nAlcance: Terrorismo, proliferación de ADM, Irán.\nObligación de implementación inmediata para todos los países miembros.')
+     +aitem('s2','🇺🇸 OFAC (EE.UU.) — SDN List','Lista del Tesoro de EE.UU. de personas y entidades con las que está prohibido operar.\nMuy amplia, actualizada frecuentemente, con sanciones unilaterales de EE.UU.')
+     +aitem('s3','🇪🇺 Unión Europea — EU Consolidated List','Sanciones europeas coordinadas con ONU y propias de la UE.')
+     +aitem('s4','🇨🇱 UAF Chile — Lista nacional','Implementación de resoluciones CSNU en Chile. Todos los sujetos obligados deben consultarla periódicamente.')
+     +aitem('s5','❓ ¿Cómo hacer el screening?','Realizar antes del onboarding de cada nuevo cliente y sus BF, y periódicamente durante la relación.\n\nAnte coincidencia en listas ONU:\n1. Congelar inmediatamente sin avisar al cliente\n2. Enviar ROS de inmediato a la UAF\n3. No ejecutar ninguna operación que beneficie al designado\n4. Documentar todas las acciones por mínimo 5 años')
+     +'</div>'
+     +'<div class="siglas-box"><strong>Siglas:</strong> ONU = Organización de las Naciones Unidas</div>'
+     +dk('❄️','Ante una coincidencia con listas ONU: <strong>congelar de inmediato</strong>, enviar ROS a la UAF, no ejecutar ninguna operación. No se necesita autorización previa.')
+     +'<div class="lock-n" id="lock-n"></div>';
+  }
+  if(t==='ddc'){
+    o='<div class="eye">Módulo 4 · KYC / Debida Diligencia</div><div class="ttl">Debida Diligencia de Clientes</div>'
+     +'<div class="intro">La DDC (o KYC) es el proceso de identificar y verificar a cada cliente antes y durante la relación comercial. Su objetivo es determinar quién es el cliente real, cuál es el origen de sus fondos y qué riesgo representa para Avante AGF. Es la primera línea de defensa contra el LA y el FT.</div>'
+     +svgDDC()
+     +'<div class="la-section-ttl">Niveles de Debida Diligencia</div>'
+     +hint('flip','👆','Haz clic en cada tarjeta para ver su definición','Un ✓ verde confirmará cada tarjeta explorada')
+     +'<div class="fg tall">'
+     +fcard('🔍','DDC Simplificada','Se aplica a clientes de <strong>bajo riesgo comprobado</strong>: organismos del Estado, empresas reguladas por la CMF, SVS o SBIF. Aunque es simplificada, siempre se requiere identificación mínima. Avante AGF debe documentar el criterio que justifica este nivel.','#064e3b','#065f46','#059669','#10b981')
+     +fcard('📋','DDC Básica (Estándar)','Es el nivel aplicable a la <strong>mayoría de clientes</strong> de Avante AGF. Incluye: identificación completa del cliente y su Beneficiario Final, verificación de identidad con documentos vigentes, comprensión del propósito de la inversión, y monitoreo continuo durante toda la relación.','#064e3b','#065f46','#059669','#10b981')
+     +fcard('🔒','DDC Reforzada','Nivel obligatorio para clientes de <strong>alto riesgo</strong>: PEP y sus asociados, clientes vinculados a países en listas GAFI, y estructuras societarias complejas o con BF de difícil identificación. Requiere aprobación del Directorio o alta administración ANTES de iniciar la relación. Se debe investigar el origen del patrimonio.','#064e3b','#065f46','#059669','#10b981')
+     +'</div>'
+     +'<div class="fg tall2">'
+     +fcard('👥','Beneficiario Final (BF)','Es la persona natural que posee o controla directa o indirectamente el <strong>10% o más del capital</strong>, o que ejerce control efectivo por otros medios. Identificar al BF es crítico porque los lavadores frecuentemente se ocultan detrás de sociedades. Si el cliente se niega a informar su BF, Avante AGF debe rechazar la relación y evaluar un ROS.','#064e3b','#065f46','#059669','#10b981')
+     +fcard('📁','Ficha de Cliente','Es el registro formal donde Avante AGF documenta toda la información DDC de cada cliente. Su importancia es doble: (1) permite monitorear cambios en el perfil del cliente y detectar señales de alerta, y (2) es el respaldo documental ante una fiscalización de la UAF o la CMF. Debe actualizarse <strong>al menos una vez al año</strong> o ante cualquier cambio relevante.','#064e3b','#065f46','#059669','#10b981')
+     +fcard('🌍','Jurisdicción de Riesgo','Es un país que aparece en las listas de seguimiento del GAFI por deficiencias en su sistema ALA/CFT, o que tiene un régimen fiscal preferencial según el SII. Operar con clientes o fondos provenientes de estas jurisdicciones exige aplicar DDC Reforzada e implementar contramedidas adicionales, como solicitar documentación extra sobre el origen de los fondos.','#064e3b','#065f46','#059669','#10b981')
+     +'</div>'
+     +hl('danger','<strong>Ante negativa de identificar el BF:</strong> Rechazar la relación de negocio y evaluar si corresponde un ROS, incluso si la relación no llegó a establecerse.')
+     +'<div class="siglas-box"><strong>Siglas:</strong> KYC = Know Your Customer — Conoce a tu Cliente · PEP = Persona Políticamente Expuesta · SII = Servicio de Impuestos Internos · SVS = Superintendencia de Valores y Seguros (hoy CMF) · SBIF = Superintendencia de Bancos e Instituciones Financieras (hoy CMF)</div>'
+     +dk('👥','El <strong>BF (Beneficiario Final)</strong> es la persona natural con ≥10% del capital o control efectivo. Identificarlo es siempre obligatorio — sin excepción. La negativa del cliente es causal de rechazo.')
+     +'<div class="lock-n" id="lock-n"></div>';
+  }
+  if(t==='pep1'){
+    o='<div class="eye">Módulo 5 · PEP</div><div class="ttl">Personas Políticamente Expuestas</div>'
+     +'<div class="intro">Art. h.1 Circular N°62: <em>"Son calificadas como PEP, los chilenos y extranjeros que desempeñen o hayan desempeñado funciones públicas destacadas en un país, hasta a lo menos un año de finalizado el ejercicio de estas."</em></div>'
+     +svgPEP()
+     +hint('flip','👆','Haz clic en cada tarjeta para ver su definición','Un ✓ verde confirmará cada tarjeta explorada')
+     +'<div class="fg pep">'
+     +fcard('📋','Categoría general (Art. h.2)','Jefes/as de Estado o de Gobierno · Políticos/as de alta jerarquía · Funcionarios/as gubernamentales, judiciales o militares de alta jerarquía · Altos/as ejecutivos/as de empresas estatales · Aplica a chilenos y extranjeros','#78350f','#92400e','#d97706','#f59e0b')
+     +fcard('🇨🇱','Lista mínima — Poder Ejecutivo y Político (Art. h.3)','Presidente/a · Senadores/as, diputados/as, alcaldes/as, concejales/as · Ministros/as de Estado, subsecretarios/as, gobernadores/as, delegados/as presidenciales, consejeros/as regionales, embajadores/as, cónsules y jefes/as superiores de servicio · Comandantes en jefe FF.AA., Director/a General Carabineros e Investigaciones y alto mando · Directores/as empresas públicas (Ley 18.045) y SA con participación estatal · Miembros directivas partidos políticos','#78350f','#92400e','#d97706','#f59e0b')
+     +fcard('⚖️','Lista mínima — Poder Judicial y Órganos Autónomos (Art. h.3)','Ministros/as CS, Cortes de Apelaciones y jueces de primera instancia · Fiscal Nacional, fiscales regionales y adjuntos · Fiscal Nacional Económico · Contralor/a General y regionales · Consejeros/as Banco Central · Consejeros/as Consejo de Defensa del Estado · Ministros/as Tribunal Constitucional y Tribunal Libre Competencia · Integrantes Tribunal Contratación Pública · Consejeros/as Consejo Alta Dirección Pública','#78350f','#92400e','#d97706','#f59e0b')
+     +fcard('👪','PEP por asociación (Art. h.2)','Cónyuge o conviviente civil del PEP · Parientes hasta el 2° grado de consanguinidad: abuelos/as, nietos/as y hermanos/as · Personas naturales con pacto de actuación conjunta con el PEP, mediante el cual tengan poder de voto suficiente para influir en sociedades constituidas en Chile','#78350f','#92400e','#d97706','#f59e0b')
+     +'</div>'
+     +'<div class="siglas-box"><strong>Siglas:</strong> PEP = Persona Políticamente Expuesta · FF.AA. = Fuerzas Armadas · CS = Corte Suprema · SA = Sociedad Anónima</div>'
+     +dk('👪','Art. h.1: El período PEP es <strong>hasta a lo menos un año</strong> después de cesar el cargo. Puede extenderse según política de riesgos. PEP por asociación (Art. h.2): 2° grado de consanguinidad = abuelos/as, nietos/as y hermanos/as.')
+     +'<div class="lock-n" id="lock-n"></div>';
+  }
+
+
+  if(t==='pep2'){
+    o='<div class="eye">Módulo 5 · Procedimiento PEP</div><div class="ttl">Procedimiento ante un cliente PEP</div>'
+     +'<div class="intro">Según el Art. h.4 de la Circular N°62, los sujetos obligados deben implementar medidas para determinar si un posible cliente, un cliente o el beneficiario final es o no PEP, y ejecutar respecto de estas personas medidas reforzadas de DDC.</div>'
+     +'<div class="steps">'
+     +srow('1','Identificación activa (Art. h.4)','Implementar medidas para determinar si un posible cliente, un cliente o el beneficiario final es o no PEP. La verificación activa es obligatoria — no basta la declaración del cliente.')
+     +srow('2','DDC Reforzada — Fuente del patrimonio (Art. h.4 N°2)','Tomar medidas razonables para definir: (a) la fuente del patrimonio, (b) la fuente de los fondos con los que opera el cliente o BF identificado como PEP, y (c) el propósito de la operación.')
+     +srow('3','Aprobación de la alta gerencia (Art. h.4 N°1)','Obtener y exigir aprobación de la alta gerencia para establecer relaciones comerciales con una PEP, o cuando un cliente ya existente pase a tener esta calidad.')
+     +srow('4','DDC continua intensificada (Art. h.4 N°3)','Implementar procedimientos y medidas de DDC continua intensificada sobre la relación comercial establecida con una PEP.')
+     +srow('5','BF PEP en personas jurídicas (Art. g.3.6)','Si el cliente persona jurídica declara como BF a una PEP, o así se determina en el proceso de verificación, se aplican igualmente todas las medidas de DDC previstas para las PEP.')
+     +'</div>'
+     +hl('warn','<strong>Art. h.1:</strong> Los sujetos obligados pueden, en consideración a su Política de Riesgos, calificar como PEP a otras personas además de la lista mínima, y también extender los plazos mínimos fijados.')
+     +'<div class="la-section-ttl" style="margin-top:16px">Señales de alerta específicas en clientes PEP</div>'
+     +'<div class="sgrid"><div class="sgcard"><div class="sgcard-i">💰</div><h5>Patrimonio inconsistente</h5><p>La inversión excede la remuneración conocida del cargo público</p></div><div class="sgcard"><div class="sgcard-i">🏢</div><h5>Terceros actúan siempre</h5><p>El PEP nunca aparece directamente</p></div><div class="sgcard"><div class="sgcard-i">🌍</div><h5>Origen oscuro</h5><p>No puede explicar el origen de los fondos o patrimonio</p></div><div class="sgcard"><div class="sgcard-i">⏰</div><h5>Urgencia inusual</h5><p>Presiona para cerrar sin cumplir la DDC</p></div></div>'
+     +dk('🏛️','Art. h.4 N°1 — Todo onboarding de PEP requiere: <strong>aprobación de la alta gerencia</strong> antes de establecer la relación. Art. h.4 N°2 — Investigar la fuente del <strong>patrimonio</strong> y la fuente de los <strong>fondos</strong>. Art. h.4 N°3 — <strong>DDC continua intensificada</strong> durante toda la relación.');
+  }
+
+
+  if(t==='al1'){
+    o='<div class="eye">Módulo 5 · Señales de Alerta</div><div class="ttl">Señales de Alerta en una AGF</div>'
+     +'<div class="intro">Las señales de alerta son patrones de comportamiento o características de una operación que se desvían del perfil normal del cliente y que podrían indicar actividad de LA, FT o FP. Detectarlas no implica acusar — implica escalar.</div>'
+     +hint('acc','👆','Haz clic en cada sección para expandir el contenido','Un ✓ verde aparecerá en cada sección que hayas explorado')
+     +'<div class="accw">'
+     +aitem('a1','💸 Señales de montos y efectivo','• Operaciones en efectivo inusuales: montos elevados o fraccionados, especialmente cerca del umbral de USD 10.000 (umbral ROE de la Circular N°62).\n• Smurfing: múltiples depósitos pequeños en distintos días para evadir el ROE.\n• Montos inconsistentes con el perfil económico declarado del cliente.')
+     +aitem('a2','🌐 Señales de jurisdicción y estructura','• Fondos desde países de alto riesgo: Islas Caimán, Panamá, BVI sin justificación comercial.\n• Estructuras complejas: cadenas de sociedades en múltiples jurisdicciones sin propósito económico aparente.\n• Cambios de estructura societaria justo antes de grandes operaciones.')
+     +aitem('a3','🔄 Señales de comportamiento del cliente','• Aportes y rescates inmediatos: invierte y retira fondos rápidamente sin propósito o aceptando pérdidas.\n• Terceros actúan siempre: el titular real nunca aparece; siempre actúan personas distintas en su nombre.\n• Urgencia injustificada: presiona para cerrar operaciones de inmediato sin DDC.')
+     +aitem('a4','🤝 Señales de presión interna','• Presión de superiores: un superior presiona para no completar los procedimientos. Esta presión ES en sí misma una señal de alerta grave.\n• Cliente "recomendado": que un cliente sea referido por un directivo NO exime de realizar la DDC completa.\n• Resistencia a documentar: el cliente se niega a proveer justificación del origen de fondos.')
+     +'</div>'
+     +hl('danger','<strong>🚨 Tipping Off prohibido:</strong> Jamás informes al cliente que existe un análisis o un ROS en curso. Es un delito penal en Chile.')
+     
+     +'<div class="siglas-box"><strong>Siglas:</strong> BVI = Islas Vírgenes Británicas · AGF = Administradora General de Fondos</div>'
+     +dk('🚨','La <strong>urgencia injustificada</strong>, la <strong>presión interna</strong> y los <strong>fondos desde Islas Caimán, Panamá o BVI</strong> sin justificación son las señales más frecuentes en una AGF como Avante.')
+     +'<div class="lock-n" id="lock-n"></div>';
+  }
+  if(t==='al2'){
+    o='<div class="eye">Módulo 5 · Protocolo de Acción</div><div class="ttl">¿Qué hacer ante una señal de alerta?</div>'
+     +'<div class="intro">Ante cualquier señal de alerta, el colaborador debe seguir un protocolo de 4 pasos. La clave: nunca actuar solo ni informar al cliente. El Oficial de Cumplimiento tiene independencia funcional para tomar la decisión final.</div>'
+     +svgProtocolo()
+     +'<div class="steps">'
+     +srow('1','Documentar','Registrar la señal, la fecha, los antecedentes y la fuente de información.')
+     +srow('2','Analizar','Evaluar si la señal es consistente con el perfil del cliente o requiere investigación adicional.')
+     +srow('3','Escalar al Oficial de Cumplimiento','Reportar al O.C. — nunca al jefe directo ni al cliente involucrado.')
+     +srow('4','El O.C. decide','El O.C. determina si corresponde un ROS a la UAF, con independencia funcional.')
+     +'</div>'
+     +hl('danger','<strong>🚨 Prohibición de Tipping Off:</strong> Jamás informes al cliente que existe un análisis o un ROS en curso. Es un delito penal. Esta prohibición es absoluta.')
+     
+     +'<div class="siglas-box"><strong>Siglas:</strong> O.C. = Oficial de Cumplimiento</div>'
+     +dk('📤','Siempre escalar al <strong>Oficial de Cumplimiento</strong>, no al jefe directo. El O.C. tiene independencia funcional. No se necesita certeza: la <strong>sospecha razonada es suficiente</strong>.');
+  }
+  if(t==='ft1'){
+    o='<div class="eye">Módulo 2 · Financiamiento del Terrorismo</div><div class="ttl">¿Qué es el Financiamiento del Terrorismo?</div>'
+     +'<div class="intro">El Financiamiento del Terrorismo (FT) consiste en proveer fondos para facilitar actos terroristas o a organizaciones terroristas, con independencia de si los fondos tienen origen lícito o ilícito. Está tipificado en el Art. 10 de la Ley N°21.732.</div>'
+     +hint('flip','👆','Haz clic en cada tarjeta para ver su definición','Un ✓ verde confirmará cada tarjeta explorada')
+     +'<div class="fg ft-cards">'
+     +fcard('💣','Financiamiento del Terrorismo','Provisión de fondos, directa o indirectamente, para financiar actos terroristas o a quienes los realizan. Los fondos pueden ser lícitos o ilícitos.','#1e1b4b','#2d2a72','#4338ca','#6366f1')
+     +fcard('⚖️','Diferencia clave con el LA','En el LA los fondos son siempre ilícitos. En el FT pueden ser completamente lícitos — una donación a una OSFL puede financiar terrorismo sin que el donante lo sepa.','#1e1b4b','#2d2a72','#4338ca','#6366f1')
+     +fcard('🏦','Rol de Avante AGF','Los fondos de inversión pueden usarse para canalizar recursos hacia grupos terroristas. Avante AGF debe detectar patrones inusuales en aportes, rescates y estructura de clientes.','#1e1b4b','#2d2a72','#4338ca','#6366f1')
+     +fcard('📊','Riesgo en Chile','Nivel: MEDIO. Chile no es un país con actividad terrorista significativa, pero es vulnerable por sus fronteras, el uso de OSFL y la expansión de activos virtuales no regulados.','#1e1b4b','#2d2a72','#4338ca','#6366f1')
+     +'</div>'
+     +'<div class="siglas-box"><strong>Siglas:</strong> OSFL = Organización Sin Fines de Lucro · Art. = Artículo</div>'
+     +dk('💣','El FT se diferencia del LA en que los fondos pueden ser de <strong>origen completamente lícito</strong>. Lo que define el delito es el <strong>destino</strong> de los fondos, no su origen.');
+  }
+  if(t==='ft2'){
+    o='<div class="eye">Módulo 2 · FT — Riesgos y Obligaciones</div><div class="ttl">Riesgos de FT en Chile y Obligaciones de Avante AGF</div>'
+     +'<div class="intro">La UAF identifica en la Evaluación Nacional de Riesgo de FT (ENR-FT) las principales vulnerabilidades de Chile frente al financiamiento del terrorismo y las medidas que deben adoptar los sujetos obligados.</div>'
+     +hint('acc','👆','Haz clic en cada sección para expandir el contenido','Un ✓ verde aparecerá en cada sección explorada')
+     +'<div class="accw">'
+     +aitem('ft_r1','🏦 Vulnerabilidad 1: OSFL — Organizaciones Sin Fines de Lucro','Las OSFL pueden ser utilizadas para canalizar donaciones hacia grupos terroristas bajo la apariencia de actividad benéfica o social.\n\nAvante AGF debe aplicar DDC Reforzada cuando un cliente sea una OSFL con actividad internacional o con BF no identificables.')
+     +aitem('ft_r2','🛃 Vulnerabilidad 2: Fronteras y zonas de difícil acceso','Las zonas fronterizas del norte y sur de Chile presentan mayor riesgo por el flujo de personas y recursos vinculados a grupos armados.\n\nEsto puede derivar en clientes o BF con vínculos en zonas de conflicto.')
+     +aitem('ft_r3','💻 Vulnerabilidad 3: Activos virtuales','Los activos virtuales (criptomonedas) pueden usarse para transferir fondos de forma rápida, transfronteriza y con menor trazabilidad, favoreciendo el FT.\n\nAvante AGF debe alertarse ante clientes que declaran financiar inversiones con activos virtuales no regulados.')
+     +aitem('ft_r4','📋 Obligaciones de Avante AGF ante el FT','• ROS en el menor tiempo posible ante cualquier sospecha de FT, con independencia del monto (Art. C, c.4 Circular N°62)\n• Screening de listas internacionales (ONU, OFAC, UAF) antes del onboarding\n• DDC Reforzada para clientes con vínculos en países de alto riesgo GAFI\n• Conservar documentación de análisis por 5 años')
+     +'</div>'
+     
+     
+     +'<div class="siglas-box"><strong>Siglas:</strong> ENR-FT = Evaluación Nacional de Riesgo de Financiamiento del Terrorismo · DDC = Debida Diligencia del Cliente · BF = Beneficiario Final · OFAC = Office of Foreign Assets Control — Tesoro de EE.UU.</div>'
+     +dk('📋','Ante cualquier sospecha de FT, el ROS debe enviarse a la UAF <strong>en el menor tiempo posible</strong> (Art. C, c.4). No existe umbral mínimo de monto: la sospecha razonada es suficiente.')
+     +'<div class="lock-n" id="lock-n"></div>';
+  }
+  if(t==='quiz'){
+    var qid=s.qid,an=qD[qid];
+    o='<div class="eye">Verificación de Comprensión</div><div class="ttl">Comprueba lo aprendido</div>'
+     +'<div class="hint qz"><span class="hint-ic">✏️</span><div><div>Selecciona la respuesta que consideres correcta</div><div class="hint-sub">Solo hay una respuesta correcta. Responder bien a la primera suma <strong>+20 XP</strong> — a la segunda +10 XP.</div></div></div>'
+     +'<div class="qbox"><h4>Pregunta de comprensión</h4><div class="qq">'+xe(s.q)+'</div><div class="qopts">';
+    s.o.forEach(function(opt,i){
+      var cls='qo';if(an){if(i===s.c)cls+=' ok';else if(i===an.idx)cls+=' bad';}
+      o+='<button class="'+cls+'" onclick="ansQ(this,\''+qid+'\',' +i+ ',' +(i===s.c)+ ')">'+'<span style="font-weight:700;min-width:18px">'+String.fromCharCode(65+i)+'.</span>'+xe(opt)+'</button>';
+    });
+    o+='</div><div class="qfb" id="qf'+qid+'"></div></div>';
+  }
+  if(t==='caso'){
+    var cid=s.cid,can=cD[cid];
+    var ctit=cid==='c1'?'El Inversor Urgente':cid==='c2'?'El Rescate Sospechoso':'El Presionado';
+    o='<div class="eye">Módulo 5 · Caso Práctico</div><div class="ttl">'+ctit+'</div>'
+     +'<div class="hint cas"><span class="hint-ic">🎯</span><div><div>¿Qué harías en esta situación real?</div><div class="hint-sub">Selecciona la opción que aplicarías en tu rol en Avante AGF. Caso correcto: <strong>+15 XP</strong></div></div></div>'
+     +'<div class="csbox"><div class="cslbl">📁 Escenario</div><p>'+xe(s.sc)+'</p><div class="copts">';
+    s.o.forEach(function(opt,i){
+      var cls='co';if(can){if(i===s.c)cls+=' ok';else if(i===can.idx)cls+=' bad';}
+      o+='<button class="'+cls+'" onclick="ansC(this,\''+cid+'\',' +i+ ',' +(i===s.c)+ ')">'+'<span style="font-weight:700;min-width:14px">'+String.fromCharCode(65+i)+'. </span>'+xe(opt)+'</button>';
+    });
+    o+='</div><div class="cfb" id="cf'+cid+'"></div></div>';
+  }
+  if(t==='exam'){
+    if(!exam.started){
+      o='<div style="text-align:center;padding:44px 20px">'
+       +'<div style="font-size:52px;margin-bottom:14px">📝</div>'
+       +'<div style="font-family:Georgia,serif;font-size:22px;color:#192936;font-weight:700;margin-bottom:8px">Evaluación Final</div>'
+       +'<p style="font-size:13px;color:#6b7280;margin-bottom:6px">25 preguntas · Nota mínima 70% · 2 intentos disponibles</p>'
+       +'<p style="font-size:12px;color:#f59e0b;font-weight:600;margin-bottom:22px">⭐⭐⭐ 90%+ = +300 XP · ⭐⭐ 80%+ = +200 XP · ⭐ 70%+ = +100 XP</p>'
+       +'<button class="bp" onclick="startEx()" style="font-size:14px;padding:12px 28px">Comenzar Evaluación →</button></div>';
+    }else if(exam.submitted){
+      var ok2=exam.qs.filter(function(q,i){return exam.ans[i]===q.c;}).length;
+      o='<div class="rcard">'
+       +'<div class="rscore '+(exam.passed?'pass':'fail')+'">'+exam.score+'%</div>'
+       +'<div style="font-size:16px;font-weight:700;margin-bottom:4px">'+(exam.passed?'✅ Aprobado':'❌ No Aprobado')+'</div>'
+       +(modStars[6]?'<div style="font-size:22px;margin-bottom:5px">'+'⭐'.repeat(modStars[6])+'</div>':'')
+       +'<p style="font-size:13px;color:#6b7280;margin-bottom:14px">'+ok2+' de '+exam.qs.length+' correctas · '+totalXP+' XP totales</p>';
+      if(exam.passed)o+='<button class="bp" onclick="showCert()" style="margin-right:8px">🎓 Ver mi Certificado</button>';
+      else if(exam.attempts<2)o+='<button class="bp" onclick="retEx()">↩ Reintentar</button>';
+      else o+='<p style="color:#991b1b;font-size:12.5px;margin-top:8px">Has agotado tus 2 intentos. Contacta al Oficial de Cumplimiento.</p>';
+      o+='</div>';
+      exam.qs.forEach(function(q,qi){
+        var ua=exam.ans[qi],cor=(ua===q.c);
+        o+='<div class="eq" style="border-color:'+(cor?'#22c55e':'#ef4444')+'"><p>'+xe((qi+1)+'. '+q.q)+'</p>';
+        q.o.forEach(function(opt,oi){var bg='transparent',cl='#6b7280';if(oi===q.c){bg='#dcfce7';cl='#166534';}else if(oi===ua){bg='#fee2e2';cl='#991b1b';}o+='<div style="padding:5px 10px;background:'+bg+';border-radius:5px;font-size:12px;color:'+cl+';margin-bottom:3px">'+String.fromCharCode(65+oi)+'. '+xe(opt)+'</div>';});
+        o+='</div>';
+      });
+    }else{
+      o='<div style="font-family:Georgia,serif;font-size:21px;color:#192936;font-weight:700;margin-bottom:5px">Evaluación Final</div>'
+       +'<p style="font-size:12.5px;color:#6b7280;margin-bottom:16px">Respondidas: '+Object.keys(exam.ans).length+' de '+exam.qs.length+'</p>';
+      exam.qs.forEach(function(q,qi){
+        o+='<div class="eq"><p>'+xe((qi+1)+'. '+q.q)+'</p>';
+        q.o.forEach(function(opt,oi){var sel=(exam.ans[qi]===oi);o+='<button class="eo eq'+qi+(sel?' sel':'')+'" id="eo'+qi+'_'+oi+'" onclick="selO('+qi+','+oi+')">'+'<span style="font-weight:700;min-width:14px">'+String.fromCharCode(65+oi)+'.</span>'+xe(opt)+'</button>';});
+        o+='</div>';
+      });
+      o+='<div style="text-align:center;padding:16px 0"><button class="bp" onclick="subEx()" style="font-size:14px;padding:11px 28px">Enviar Evaluación ✓</button></div>';
+    }
+  }
+  return o;
+}
+
+// ═══════════════════════════════════════════
+// CERTIFICADO
+// ═══════════════════════════════════════════
+function showCert(){
+  var n=nom||'Trabajador/a de Avante AGF';
+  var f=new Date().toLocaleDateString('es-CL',{year:'numeric',month:'long',day:'numeric'});
+  var stCount=modStars[7]||0;
+  var stStr=stCount>0?'⭐'.repeat(stCount):'';
+  var nota=exam.score;
+  var notaLbl=nota>=90?'Distinguido':nota>=75?'Aprobado':'Aprobado';
+  var modNames=['Lavado de Activos','Financiamiento del Terrorismo','Financiamiento de la Proliferación','Debida Diligencia — KYC','Personas Políticamente Expuestas','Señales de Alerta','Evaluación Final'];
+  var modRows='';
+  for(var i=1;i<=7;i++){
+    var stars=modStars[i]?'⭐'.repeat(modStars[i]):'—';
+    modRows+='<tr style="border-bottom:1px solid #E0DED8"><td style="padding:4px 8px;font-size:10px;color:#394A58;font-weight:600">'+modNames[i-1]+'</td>'
+      +'<td style="padding:4px 8px;font-size:10px;color:#5C6A75;text-align:center">'+stars+'</td>'
+      +'<td style="padding:4px 8px;font-size:10px;color:#5C6A75;text-align:center">'+(done[i]||i<=CM?'✓':'—')+'</td></tr>';
+  }
+  var o=''
+   +'<div style="background:#fff;border:1px solid #D8D6D0;border-top:4px solid #FF585F;border-radius:4px;padding:32px 40px;max-width:680px;margin:0 auto;font-family:Karla,system-ui,sans-serif">'   +'<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #E0DED8">'   +'<div>'   +'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLAAAAEwCAYAAACnqYiwAAAACXBIWXMAAC4jAAAuIwF4pT92AAAGAGlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDAgNzkuMTYwNDUxLCAyMDE3LzA1LzA2LTAxOjA4OjIxICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOCAoTWFjaW50b3NoKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjAtMDItMDdUMTQ6MzM6NDgtMDM6MDAiIHhtcDpNZXRhZGF0YURhdGU9IjIwMjAtMDItMDdUMTQ6MzM6NDgtMDM6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDIwLTAyLTA3VDE0OjMzOjQ4LTAzOjAwIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOmE0YWVhYmUzLTkwYWEtNDg2Ni1iYjQyLTE1Mzc1ZGIwNzQwOSIgeG1wTU06RG9jdW1lbnRJRD0iYWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOjc0YWExZDI0LTIyNjUtMGE0My1iMzJhLTlkNWIyZDlhYTZkNiIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjg4MjJkOTZiLTBlYzctNGZiYy04NzY2LTgwODczNWZjN2EzYyIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSI+IDx4bXBNTTpIaXN0b3J5PiA8cmRmOlNlcT4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNyZWF0ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6ODgyMmQ5NmItMGVjNy00ZmJjLTg3NjYtODA4NzM1ZmM3YTNjIiBzdEV2dDp3aGVuPSIyMDIwLTAyLTA3VDE0OjMzOjQ4LTAzOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOCAoTWFjaW50b3NoKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6YTRhZWFiZTMtOTBhYS00ODY2LWJiNDItMTUzNzVkYjA3NDA5IiBzdEV2dDp3aGVuPSIyMDIwLTAyLTA3VDE0OjMzOjQ4LTAzOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOCAoTWFjaW50b3NoKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4sLWKcAABnT0lEQVR4nO3dd5xkRdX/8Q9LFiQoCpLEUsEMClIoqKBYooAiAiIqoIIgPuacEyo++FMMREXAgOS0xFLSIyiFgAgqKFDknJYgYYHd3x91B2Z7Yk9333O7+/t+vfql0zNzz2F2pvvec0+dWggRERERkSHnfNgH+ETNYT+VU9yn5pgiIiJ9aZZ1AiIiIiIiIiIiIpNRAUtERERERERERBptEesERERERERERKT48Oe+8ddHH527vHUeIk1y7eX/PEkFLBEREREREZGGuPyKq9a5/c67dK0uUlllpWfzy5WXXUFLCEVEREREREREpHFWfNYK/OZ7X2FN5m2nApaIiIiIiIiIiDTKis9agd/vvzfPvfivMH/+4ipgiYiIiIiIiIhIYzxZvFr6aXDmmYB2IRQRERERERERkYZ4sni16sowezY89higApaIiIiIiIiIiDTAAsWrOXOe7L4CFbBERERERERERMTYAsUrWKD7ClTAEhERERERERERQ2OKV/fdt0D3FaiAJSIiIiIiIiIiRsYUrwBOO22B7itQAUtERERERERERAyMW7x64AGIcczXqoAlIiIiIiIiIiK1Grd4BXDKKfDoo2O+XgUsERERERERERGpzYTFqwm6r0AFLBERERERERERqcmExSuYsPsKVMASEREREREREZEaTFq8mqT7ClTAEhERERERERGRHpu0eAWTdl+BClgiIiIiIiIiItJDUxavpui+AhWwRERERERERESkR6YsXkEpXk3SfQUqYImIiIiIiIiISA9Mq3j10ENw+ulTHksFLBERERERERER6appFa8ATjutFLGmoAKWiIiIiIiIiIh0zbSLV9PsvgIVsEREREREREREpEumXbyCaXdfgQpYIiIiIiIiIiLSBW0Vr9rovgIVsEREREREREREpENtFa+gre4rUAFLREREREREREQ60Hbxqs3uK1ABS0REREREREREZqjt4hXAH/7QVvcVqIAlIiIiIiIiIiIzMKPi1SOPwKmnth1LBSwREREREREREWnLjIpXADHCgw+2HU8FLBERERERERERmbYZF68eeQROOWVGMVXAEhERERERERGRaZlx8Qpm3H0FKmCJiIiIiIiIiMg0dFS86qD7ClTAEhERERERERGRKXRUvIKOuq9ABSwREREREREREZlEx8WrDruvQAUsERERERERERGZQMfFK4Azz+yo+wpUwBIRERERERERkXF0pXg1dy6cemrHuaiAJSIiIiIiIiIiC+hK8QrgrLNgzpyO81EBS0REREREREREntS14tXcuTB7dldyUgFLRERERERERESALhavoGvdV6ACloiIiIiIiIiI0OXiVRe7r0AFLBERERERERGRodfV4hV0tfsKVMASERERERERERlqXS9edbn7ClTAEhEREREREREZWl0vXgGcfXZXu69ABSwRERERERERkaHUk+LV44/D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HcAHgAAsbJpYbz0CzAZ+B5ym0RD9ScWrBlH3VWP0VQFrRLWE7jDgMOfD84EdgW0pa9771a2UN5lf5RSvsE5GbOUUr3Q+nAm8qcawVwJn1xhPeiCneAuwp/Phu8CGwPuBdwLPMk2sM5cChwK/yyneZZuKiIj0o6qIczRwtPNhJWAHyvWDBxayzK1L5lJGCvweOC6naDWOQrpg/vx593/vy5+86DXrrXOrdS4CxLg6N9+8iXUa0qcFrNFyitcA3wC+4Xx4EeVCbQvKm1HT76xcDRxfPVJOcV7N8S3m5txvELNffQP4R43xzskpzq8xnvRQ9W95HnCe82EPSjHrXcBmlLkgTTafsjPS8cAJ1et83X4FPKPGeP3Sk34T8JOaY15ec7x+Nhu4ruaYFn+fvWJxXvQ3g5hDL6d4G2XH8x85H55D6cwa2SBlKcvc2nQtZWfiCJxZjaGQAXDHXfdsvNVmb9L7X0PM32GHXYHLrPOQwbjbMC7nwzLAGygdLK8B1gEWs8yJMtPqj8A5lGKBtqsVkdo5H1YFNqWcqHtgLduMAPgn5bXxbODsnOI9tumIiMiwcT4sQpkp+UbKjZ/1gBVMk3rKE5SO5AuBvwB/0bWEiAybgS1gtXI+LEYpYr0KeAllueGLgVV6EO4xIAP/obzRXAT8Lad4Yw9iiYh0xPmwHPBq4OXAyyivjS8ClutBuAcoHRv/Ai6hdB9crKUOIiLSRM4HB6wLvJSn3h/XBJboUcgnKNcRVwJXAVdUj0u0E7mIDLuhKWBNxPmwOLAqsDqwMmVOzDOA5YGnU96cWt+g5gIPAY8Cd1E6q+6s/vca4Kac4hN15C8i0itVJ+tq1WNVyuviyGNJymtk61Lt/1KK+A8Cd1BeG++iLJG7Kqd4Zy3Ji4iI9JDz4VmU98ZVgZVY8D1yCWBpxo5reYBSoPov5XrizupxS/W/twK35RSHZUdhEREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREZGgt1egDnw3OAtwCvAdYEng0sBTwC3AH8G7gAOC2neEun8brB+bAo8GUW/O8/Maf4txpzWAPYuc1vewi4H7gKuDinOKe7WT3F+fAiYPuWp/fpNKbzYTNgg06OMQ0d59nK+bA28M6Wp7+fU3y0m3GmyKH1Zzcnp7hPXfGbxPngKL+fmwCrAgsD9wFXAP8HHNOD34HtgRd185itcorf7PQYzodPAsu18S1zgLuBTHldeaTTHLrJ+fBx4Bmjnko5xdN6EOeLwBLdPu4o1+UUD+3kAM6HJYAvdiedJ+1V17+58+EZwGbAa4G1gJWApwOPA3dR/Q4Cf8gpXlZHTlVe6wBbtTzdtZ+L82ElYPduHGtEN14rJuJ8WIHy+voW4LmUc7r7gGuAvwBH5hRv7lV8ERERkYksMtNvdD4E4DPApsCsCb5sLeB1wC7AfOfDqZSL/vNnGrdLNgW+2fLcWsB7asxhDeAbHXz/POfDWcBPc4qzu5PSAl7E2PwOpVzsdmIz4BMdHmMqh9J5nq0+Dnyw5bnLgWO7HGcyrT+764F9aoxvzvmwNLAXsBvjv36tB7wf+InzYS/K683jXQq/PfCOLh1rIt/swjE+SbnonIm5zoczKa8rp3chl444H1YHftLy9D+ArhewKIWhZXtw3BHnUl6bOrEEnb1vjGcfyg2nnnE+bAR8Fticic87ng94qvdh58M/gR8Cv+3i3/BE1mHsz3UfuvdzWWmc43fqm10+Hs6HhYEvAF8Clh7nS14JbAP8r/PhF8AXcor3dzsPERERkYlMVHiakPPh+c6HM4AzgNDGMRainLye53z4jfOhlxcKU9lhnOe2dD48rfZMZm4WpRB3kvPhtOqOqfSA82Fxykl7q+3qzmWYOR+eBfwZ+ChTF9+fBnwbOLXP/q6tLQa8FTjN+TC76pix1NoFCvAy58PLa89E2uZ8WNn5cCzwJ0rxt52bZi8FDgEu0r9371XvcycD32X84tVoC1M6yi5wPqza69xERERERrRVwHI+vAO4hFK46sT7gL9Wy4Bq5XxYEnj7OJ9aaoLn+8FmwJ+rC3zpvs2AZcZ5/u1VR5D0WLXs9xSg3QvZNwNHOh86Xi49hLYAzjUuYr17gufHK2xJgzgfNgH+Dmzd4aHWBlJ1/iG980vKe107Xkwpdi/Vg3xERERExpj23VDnw87AwYxf9JoH/JUyG+FG4AHKzBIHvBF4wTjf80LKxdEGNc9SeBvjFyOgXCwdUWMura4BHpzia1YGxitUvRA43PkQcorzu55Z99xMuaiZyrMo/62jTef7AOa2ldHUJlpaugSlq+B3XY4nY30KePU4z88GzgbmU5blbg2s1vI1WwB7APt2mMO1TO93cBVgdEfkY8C/OozdiXuBGyb5/EKUOWLjFapeBvya8jOslfNhLeBVE3x6e+ArXQ55OWUe01TWYsFZWVP9fEdcPZOkpuFG4J4Ovv+JbiUywvnwduAYYNEJvuQySjdlpvz8lgNWBzZk/H/zJYGjnQ9b5RRP7Xa+Rqbzfl8L58MWlBuLrf5MeY29n/LvsznlNWG0lwF7U15jRURERHpqWgWs6uRmvOLVI5T5JD+dbEC78+FNlLk167V8alXgOOfDRjnFx6addWcmm3P1NufDsjnF+2rKpdUuOcVzpvoi58NLKHMqdmz51KaUC/g65zK1Jae4N+Vkd1LVIOoft3zvOr3JatI8lmbyi/ftUQGrp6ruq8+1PP0o8M7WYd7Oh88De47z9d9yPhzcyVDmnOKnppnvPiw4q+wWi9/dUU7KKe481Rc5H14MfJoys3C0zavCeOxFcpOYqPsKwDkf1s8pXtitYDnF103n65wPl1K6gkZM6+fbQ1/vdDh8NzkfXgscydji1TzKecT/yyn+e5LvfznwLcZumrEocITzYe2c4rVdTNnKtN7va/LlcZ77eE7xZ6OfcD58iVKo+ikLng/u7nzYe0D+XURERKTBplxCWM03+PU4X3sZ8Iqc4hen2l0wp3gmZZfCH43z6fWBz08v3c5UxYjNW56+btT/X4zOlzv0XE7xXznFnRh/KGyvB6QPmy0oy0tHXN/y+bc0YE7QoNuIBTuaAL463k50OcW5OcXPs+BrzT+BtzZtd72mySlekVPclfF3uWstatWhdVbhdS0fT1bgEgPOh+UoxavW3RxvBjbKKX54suIVQE7x8pzi1sCulKLXaE8HftGldIUnd0hs3Rn4V63FK4Cc4vyc4r6UTTRG3EK5maDilYiIiPTcdGZg7Qcs3/LchcDrc4pXTTdQTvHxnOJnGLujFMCXaprf9E4WPLG+BPh5y9f000XRdyg7co22kfPhmRbJDKjWi+gDgDTq40Xpg6Jnn9u45eO5lH+HyXwBuJiyU9crc4p/7X5aA2tvyvKm0TatMwHnw9qUpXoj/gt8rOXLtnc+tL0RifTU9ymd1aNdC2yQU/xLOwfKKf6SsqNoqzc5H9qd1SQTex1lGfFoY4pXo1X/NsdQ5ma9NKd4Yo9yExEREVnApCf/zoc3AFu2PH0r8PYOltl9ljIra7SlqGd+Quvg36Orx2ibOh+eXUMuHatmXR3W8vRClC3BpUPVTplvaXn6aMbOSZtsWap0rvWC+Mac4qSzY3KKjwM+p/itGpcnD4Sc4jygdc7Q8lWnRl1a/6ZOAk4D7hz13MqU7jxpAOfDmpSuqdEeAbbKKd40k2PmFA9n/Nl101rOK9OyyjjP/XMa37d9TnHXnOKcLucjIiIiMqGp7l63zpEB+J+c4u0zDVhdWO5BGbo8Wk+LANUyr9bdE4/OKd5AGVQ6YmHgXb3MpcsuHee5FetOYkBtQ1lWOuKSnOI1wFEs+Pu7cc0X98Om9XVquel8U06x68Oph8h4G2u0duL2RLVjZGsn7O+rf8/jWp5v7ZAUO5+kvH+O9p2c4mUdHvfLwN0tz71RS7d7asoubr2+ioiIiIUJC1jOh1UoO/aNdmFOsfUCom05xUuBE1qeXsP58NxOjz2JbVhwaP1IMQLGdtT000XRXeM8pxP77mi9iD4aoJr5dv6o52cB29aV1BBqnbH3TOfDRLvTSXcsNs5zD9cU21N2lBxxPzAyQL61Y3brasi/GHI+LA68t+XpO2jZiGMmcor3M3bjj4UpS9+kc3eO89yba89CREREZBom68DamrFzEfbvYuyDKHf5fwFsBTwzp9g6ILubxi1GVI5lwY6aDavh9f1guXGem1NzDgOnWkb6ppanR//OHNXyOS0j7J2Lx3nu/zkfWrs9pHtePs5zd9QUu/UGwkk5xUer/38OC15wP4uxf6dSv02BZVqeOySn2K2i56GULqxjgA8AK2nuUtdcNM5z3642vRERERFplMkKWK0XBeMt3+jEGcBq1a5EJ+YU/9vFYy/A+bAysEnL008WI8bpqBlvCUtTvWyc58a7oyrt2ZYF/z5Gd+zB2KLna5wPq9eS2fA5HWidubcx8Juq80O6yPmwImO7b/+ZU3yohtizKN2yoz1ZLJ5gGaGKx/Za319hbJF/xqqxBc/OKW6bUzw0p1hXMXXgVbtCtt4kWAP4g5ZpioiISNNMVsB6TcvHF1at/F1RbcfcOgerV7ZhwW6y1FKMgLEn260D35tqvIu3y2vPYvCMN/D/SeMUPaG/lp72japw8t1xPvUe4ALnw3o1pzSwqgvWoygba4xWV7fLJsBzRn08evngiCNbPt5KhUxzvuXje4C/dTNAtbmA9MZXx3luA+Ay58PmdScjIiIiMpFFxnvS+bA80LoT3yW9T6dnWgsLrXNUoHTU/ISnCl3rOR+eP06hqzGcDx8EXtvy9CVVcUVmqOqkat3d7PBxvvSolq/bDtirV3kNuR9RukJbd4VcB7jQ+fBb4Ns5xavrTqwPPMP5sM4kn1+IstPjRsDOjH3tf5juLh+fTGvn6+jlgyPOpeyGO1LoWgbYnO52CPeT1af49x3P5V0ewr1Wy8eX1niDql+9wPkwp51vqOaHdl1O8XTnwz6UQfyjrQKc7HyIwFdzin/tRXwRERGR6Rq3gAU8b5znGlvImYzz4XmMvTs8poCVU7zF+XA+CxYkdgC+08P0ZsT58HTgM8DXxvl0XReag2y7lo9TtVtlq9ai5yudDy/KKV7Z0+yGUE7xCefD1sDvKDPzRlsIeD+wg/PhYOC7E/x7Dastq8dMfT6neFO3kplINYy9dflga7cVOcV5zodjgf8Z9fR2DG8B61vVox3L06VZic6HJSmzyEZTIXlqv5jB97TOJe2mTwOPA58d53MBCM6HE4Gv5RTV5S0iIiImJipgLTfOc/3a1dN6R3+iYgSM7ah5N/UWsPZ0Poy3q+BoKwGvAsbbeetvlGG30pnWZZnjdeyNFD3/D3jDqKe3B77Zo7yGWk7xoaqI9Vng28ASLV+yMPBhYCfnw8+A73Rz2fOQ+kFO8ec1xQqUwsqIeymzEsdzFAsWsN7hfFg6p/hgr5KTCbUWrwBurz0L6UjVMfc558NFwM+BFcb5sncAb686Xr+UU7y5zhxFREREJipgte4mBNC6jKNfTKsYUTkG2IenZoO91Pnw8hrvNm7YwffeCWyTU3y8W8kMI+fDmpQC4WiT/c4cgQpYtakusvauOnB+wNiOHYDFKUWu9zsfPpRTPKXOHAfEdcDHc4qza4zZOnfu+JziYxN87fksuIxwCeDtjL/UV3prvPljD7R7EOfDEpQbNNN1f07xnnbjyORyikc6H84EvgHsxtibZSMdr1s7H74A7KfloiIiIlKXyYa49z3nw4uAV7Q8PWExIqd4K2Wb9tH6YYery4ENc4rZOpEB0E7HHpRlS6OHC6/lfHhl99OS0XKKOae4LaXYONGA8RUp81u+73zo5dKbQTEfOIxSFHxhncWrahnaVi1PT/ZaPY+yhHe0fnitHkTjnUfMZL7WBsC1bTy+PpNkZWo5xbtyih8D1gQOBMYrJC9F6dQ6svr7FREREem5iQpY4y3DmKhbq8ne2/LxVMUIGHvR1FrQaJJrgE8A6+UUr7JOZkBMZ+D/k6rt3M9pebrJvzMDJaf4t5ziVkxeyPoicFBtSTXPsZS5hqMfL6J0MI22EHB6TvFYg07OzYGlR318L3DmFN/TunNsqHZRHDYfpSy9bOdxXxfjj9edPV4XtyxoS9r/d6tVTvG6nOLuwAuAXzJ+YXJb4BTtBCoiIiJ1mKgoNd7cmHZa+5uidRj376fxPccB+/JUcc85H3xOMXU1s/GdAdw2yecfplx4XA1cmFO8rIachobz4RWUC/vRJi1gjfqaN476eAfnw5e0rKI+OcW/AVs5HzakDEd+ccuX7OJ8uCSnOIybHDyYU7yu9Unnw8cZ+/u9j/PhtJxiNwsc09HaPTXZ8sERrcsIFwPeCRzc5dya7qGc4hzD+HeO81zrTpYy1oPG/27TVt3429X58EPgAGDjli/ZBPh/LDiXTkRERKTrJipgXTfOc66HeXSd82FdSvv7iPlMoxiRU7zD+XAOCxYk3g3UUcDaK6d4Tg1xZHyt3VfnT3M3u9ai52qU5TB/6WJuMg05xfOdD+sBhzC2gP1958NROcW7DVJrnJziMc6H04C3jnp6ReD7wB515eF8WAZ4W8vT03mtnud8+D1l97QR72H4Climcor/dT7cByw76uk1jNKRHsop/tv58CbKJhpfafn0R50Pv8wpXlp/ZiIiIjIsxi1gVUWc1hPStetJqWtal3EtBNzsfJjJsbZ3Pny2mrsiA6iakdRa8NjQ+TDTLqodUAHLRLVb4Q6UGS2bj/rUspThw/tY5NVQHwX+CYyeYbO78+GwmrpOoexs1rqj5GkzfK3exPmwYk5Ru+DV6ypgvVEfrzODY1wETDY/8NfAy2dwXOmi6jzoq86HRYAvtHz6o8Cu9WclIiIiw2KyIe6tFy+vqXYJaryqGNG6o1UnngO8rovHk+bxlNlA3bKt82HhLh5P2pBTfAL4EDC35VObGaTTWDnFayndFKMtBBxYXaDWoZvD12cxthAtvXdhy8fPqXZ0nbac4oM5xUsnegArdC1b6YavMbZb/y0GeYiIiMgQmayAdVbLx0vSxYs/54N3PpztfPhMtVtgN21IWcbVTdrharB1s+AJZSnWxl0+5lByPizrfPix82Hpqb/6KVUXzuktT7+we5kNjP8H/KvlubWBT/Y6cDV0/c1dPmy3/5ZlaueO89w23Tq482Flnpp1Jl3kfFjM+fBF50Nb3W3VjLojWp5ezfnwtO5lJyIiIrKgyQpY4+3o9ZEuxv4w5QL/h8AVzodrnA+rdunYvdgFbhvnw6I9OK4Ycz70qmtDRc8OOB8Wcj68F/gPpZgykwL6dS0fP7PDtAZOdSH64XE+9U3nw+o9Dr8d3d/h9rU15C0LOo2x3Y67dLGLr3VGmnSB8+GNwGWUuXfvmsEhrhnnuaU6SkpERERkEhOeXOYUr3Q+/Bl47aing/PhdTnFP3US1PnwPMosmtEWBW7u5LjVsRdmbAFrb+DUNg+1JHAyTxX5ngm8ibEdHdL/NmbBu/vzgbcDD7Z5nAB8adTHWzsf9sgptl7YyfScSNlqfsROwDFtHqN12fN4O6wOvWr4/cGUZZcjlgJ+RplR1SuthePjgZ/O4Di/ZsGu2/cAP5hpUtKenOIDzofjWfC993nAByi7gnZqly4cQ0ZxPnwf+OKop97vfPhWm7vnjtdt9UhnmYmIiIhMbKq7oz9iwQIWwAHOh/Vziv/tIO6PKAWr0Y5q88RpIm8EnjXq4/nAPjnFW9o90Di7Ee6ACliDqPUi+oKc4sntHsT58C/KUNuRoufylJkgsztLb2i1Xgi9zfmwVk7x320c41UtH1/fYU6D7POUwu3o18+3Ox+2yime0O1g1bKwjVuePmgmO7E6H45lwSWP26ECVt1+xNibR993PpyaU5zxzSnnwxaUGYXSXa2vr45SrD6hjWOs0/LxvTnFBzrISURERGRSky0hBDgOuKDluZcAh8x0QLXz4aPAVi1PPwHsO5PjjaN1/slfZlK8qrRu5f6OfhlkL9NTLQttLWAdO5Nj5RTvAM5peVrzeGbu+JaPZwH/O91vroZIr9vytHaGnEBO8R7gs+N86mftzh+bpm0pA+NH3AucOcNjHdfy8at6MFtRJpFTvJCxxY9nAic6H5Yd+x1Tcz6sCOzfYWoyvhPGeW5P58Pi0/nmatbVVi1P6/VVREREemrSAlbVEbUb8GjLp7YFTnA+LNdOsKp49bNxPvXzajesjlQnXlu3PN16YdOO44B5oz5eBti8g+NJ87yZ0ik1Wmvhsh3jFT2X7OB4w+xY4MaW597ufNh9qm+sdiL9MQsWSGBsUUwW9Bvg7JbnVmXsToXd0Doj7vhqHtdMnA/c2vKcdiOs36cYu0x3XeBs58Nz2zlQ1aH3R8rvn3RZTvHvjC0Yv5TSSTcdezL2vVOvryIiItJTU3VgkVO8jPF3o9oC+KfzYeephps7H9ZwPhwF/JyxF5QZ+Or00p1SAJZreW7GxYgJOmp6MSBe7LReRKec4g0dHK+16LkUZVmWtKmaHfadcT61r/PhyxMNiHY+PBP4LWMHP/8lp6gOgUlUNy0+wtiB3B93PryyW3GcD46xy8I6ea2ex9jOyR1mejyZmZzidYy/IcArgcur3e6ePtkxnA+LOB92Bi4FXtbtHGUB3xjnuT2cDwdO9O/kfFjS+bAnpVg52m3A77qdoIiIiMho09ohKKd4gPNhNeDLLZ9aGTgE+KHz4WQgAddSZissC6xJmSH1ZmC8JYf3A+/MKbY7LHsi7235uNNiBJSLotFzsLZ0PizdxZzFSNUZ1TqgupPuK3KKd4wzO2074MhOjjuBFZwPh3bw/TfkFL/erWR65JeUjs83j3puFvBd4IPOh98DfwfuAVYCXk9Zttm6ZOkJ4OM9z3YA5BT/7XzYCxj9u7EwcKDzYYOqWNSp1u6oTpYPjjgK+J9RH6/lfFgnp3hph8dtul2cDxt38P0xp3h4t5LJKR5ZnS/s3fKpp1N2u/uq8+F0StfcVZTNMhYBVqcUNbdkwU01oJxX/IMFN3Xod1+sCnUzdUKns+mqzRv2YexNyg9TuoePoIyRuAN4BrAB5fV1lXEO95mc4sOd5CMiIiIylWlvcZ1T/Irz4W7KSWlr59YzKTuE7dRG7LuBzasOr45V8xi2aHm6o2JE5QQW7BxbglL00J3G/vc2ykXVaN34nTmaBQtYWzgfls0p3teFY4+2FO39zbX6OwsWKRonpzjf+fBu4P8Y243xfKbfvfnJnOJFXU1usH2f0p34wlHPvZrSndWNeYWt3VGdLB8cMbKMcHTxY3tKJ88g27B6zNQcoGsFLICc4g+dDw9SRga0nmcsBbyrekzH/ZQu1p0YrALWWzr8/utob+D6RD5PeS1t/dmuCHyiekzlwG4WQUVEREQmMuUSwtFyij+i7Bp1VYdx/wKsn1NMHR5ntLdTToxH67gYUQ2AP7/laQ3mHgytF9Hd6NgDOImy++WIxRjb6SXTlFO8l1IQPGcG3z4P+HRO8eddTWrA5RQfAfYY51Pfcz60dse0xfnwYuDlLU+f0MkxYcJlhNtX89CkZjnFAygdke3sGtrqWmDDnOI/KF1A0mVV4Xgb4NczPMT+wEe7l5GIiIjIxNoqYAHkFP9E6YT4GOXksh1XAR8ANsop5nZjT6G1qNStYgSUpSmjbeZ8eEaXji0GqvkerTOSutF9NVHRU/N4OpBTvBPYFPg0pXtzOi4FXpdT/HGv8hpkOcU/MrbTdBngJx0euvVv4X4gdnjMEa2v1c9l7KwtqUk1c+7llKWd7ZwvPEwZJv6KqngFMNPdhGUKOcW5OcWdKEt7r5vmt90IbJtT3COn+ETPkhMREREZZdpLCEerhiv/3PmwL7ARpRCwAWXm1XN4arnd7ZS7rwk4GfhTNSS4q5wPs6pYh416+qQuhjiGspPSAmEpc3dm6jYWzHfkuaa4gbH51Tn361/jxO+m5zN2LlU351TtDVwz6uPHnA8Ld3iifyHd/Zl0q8Bbi+pn92Pnw0GUuVhbAutRdimbBTxGKZL/mVLI+GMvXm+mofXf6a6a4x8DrDDq4/M6ONZnKD/XBbqYnA8rV4XamZjLgj+fS3OKrTvdztT5wEHA4qOeW6lLxx5xEgsuS+zk59uu1p9dN1zY5eMtoOrw2df5sD9lqePmLHi+AGWn49uASyjFzKNziq2F6stY8L+9m3lfzdifa+tGBp24Z5zjd+rSLh+PnOLRzofjKeMYtqYUfx3lXHEepbh1IWW3wROqc0ERERGR2vx/1QKhBE+02HsAAAAASUVORK5CYII=" alt="Avante AGF" style="width:180px;height:auto;display:block;margin-bottom:6px">'   +'<div style="font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8C949C">Capacitación Anual · 2026</div>'   +'</div>'   +'<div style="text-align:right">'   +'<div style="font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#FF585F;margin-bottom:4px">Certificado de Aprobación</div>'   +'<div style="font-size:9px;color:#8C949C">'+f+'</div>'   +'</div>'   +'</div>'   +'<div style="margin-bottom:18px">'   +'<div style="font-size:11px;color:#5C6A75;margin-bottom:3px">Avante Administradora General de Fondos S.A. certifica que</div>'   +'<div style="font-size:24px;font-weight:800;color:#1F2A33;letter-spacing:-.02em;margin:4px 0 2px;border-bottom:2px solid #FF585F;padding-bottom:8px">'+xe(n)+'</div>'   +'</div>'   +'<div style="font-size:12px;color:#5C6A75;line-height:1.7;margin-bottom:16px">'   +'Ha completado satisfactoriamente el curso de capacitación obligatoria en<br>'   +'<strong style="color:#1F2A33;font-size:13px">Prevención de Lavado de Activos, Financiamiento del Terrorismo y<br>Financiamiento de la Proliferación de Armas de Destrucción Masiva (ALA/CFT/FP)</strong>'   +'</div>'   +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">'   +'<div style="background:#F2F1ED;border-left:3px solid #FF585F;padding:10px 12px">'   +'<div style="font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8C949C;margin-bottom:2px">Nota obtenida</div>'   +'<div style="font-size:22px;font-weight:800;color:#FF585F">'+nota+'%</div>'   +'<div style="font-size:10px;color:#5C6A75;font-weight:600">'+notaLbl+'</div>'   +'</div>'   +'<div style="background:#F2F1ED;border-left:3px solid #394A58;padding:10px 12px">'   +'<div style="font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8C949C;margin-bottom:2px">XP Acumulados</div>'   +'<div style="font-size:22px;font-weight:800;color:#394A58">'+totalXP+'</div>'   +'<div style="font-size:10px;color:#5C6A75;font-weight:600">de 1.300 posibles</div>'   +'</div>'   +'<div style="background:#F2F1ED;border-left:3px solid #394A58;padding:10px 12px">'   +'<div style="font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8C949C;margin-bottom:2px">Módulos</div>'   +'<div style="font-size:22px;font-weight:800;color:#394A58">7</div>'   +'<div style="font-size:10px;color:#5C6A75;font-weight:600">completados '+stStr+'</div>'   +'</div>'   +'</div>'   +'<div style="margin-bottom:16px">'   +'<div style="font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8C949C;margin-bottom:8px">Contenidos del Programa</div>'   +'<table style="width:100%;border-collapse:collapse">'   +'<thead><tr style="background:#394A58"><th style="padding:5px 8px;text-align:left;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff">Módulo</th><th style="padding:5px 8px;text-align:center;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff">Estrellas</th><th style="padding:5px 8px;text-align:center;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff">Estado</th></tr></thead>'   +'<tbody style="background:#fff">'+modRows+'</tbody>'   +'</table>'   +'</div>'   +'<div style="border-top:1px solid #E0DED8;padding-top:12px;display:flex;justify-content:space-between;align-items:center">'   +'<div style="font-size:9px;color:#8C949C;line-height:1.7">'   +'Capacitación anual obligatoria · Circular UAF N°62, Art. L.1 y L.2<br>'   +'Avante Administradora General de Fondos S.A. · Santiago, Chile'   +'</div>'   +'<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDIgMTQyIj4KICAKICA8cGF0aCBkPSJNIDAgMCBMIDExMCAwIFEgMTQyIDAgMTQyIDMyIEwgMCAxNDIgWiIgZmlsbD0iIzI2MzMzRSI+PC9wYXRoPgogIAogIDxwYXRoIGQ9Ik0gMTQyIDMyIEwgMTQyIDExMCBRIDE0MiAxNDIgMTEwIDE0MiBMIDMyIDE0MiBaIiBmaWxsPSIjRkY1ODVGIj48L3BhdGg+Cjwvc3ZnPg==" alt="" style="height:32px;width:auto;opacity:.7">'   +'</div>'   +'</div>';
+  o+='<div style="display:flex;gap:9px;margin-top:12px;max-width:680px;margin-left:auto;margin-right:auto"><button class="bp" onclick="window.print()" style="font-family:Karla,system-ui,sans-serif">🖨️ Imprimir Certificado</button><button class="bg" onclick="render()" style="font-family:Karla,system-ui,sans-serif">← Volver</button></div>';
+  document.getElementById('ct').innerHTML=o;
+  document.getElementById('vnav').style.display='none';
+}
+
+// ═══════════════════════════════════════════
+// RENDER PRINCIPAL
+// ═══════════════════════════════════════════
+function toggleEditMode(){
+  EDIT_MODE=!EDIT_MODE;
+  var dot=document.getElementById('edit-dot');
+  var lbl=document.getElementById('edit-lbl');
+  var badge=document.getElementById('edit-badge');
+  if(dot)dot.style.background=EDIT_MODE?'#fbbf24':'#6b7280';
+  if(lbl)lbl.textContent=EDIT_MODE?'MODO EDICIÓN':'MODO NORMAL';
+  if(badge){badge.style.background=EDIT_MODE?'rgba(251,191,36,.15)':'rgba(255,255,255,.05)';
+    badge.style.borderColor=EDIT_MODE?'rgba(251,191,36,.3)':'rgba(255,255,255,.1)';}
+  if(lbl)lbl.style.color=EDIT_MODE?'#fbbf24':'rgba(255,255,255,.4)';
+  render();
+}
+function render(){
+  document.getElementById('ct').innerHTML=renderSlide();
+  document.getElementById('ct').scrollTop=0;
+  document.getElementById('vnav').style.display='flex';
+  MODS.forEach(function(m){
+    var el=document.getElementById('n'+m.id);if(!el)return;
+    var dot=el.querySelector('.sb-dot');el.className='sb-item';
+    if(m.id===CM){el.classList.add('active');dot.textContent='★';}
+    else if(done[m.id]){el.classList.add('done');dot.textContent='✓';}
+    else{if(EDIT_MODE){el.classList.add('done');dot.textContent='✓';}else{el.classList.add('locked');dot.textContent=m.id;}}
+  });
+  var pct=Math.min(Math.round(Object.keys(done).length/MODS.length*100),100);
+  document.getElementById('sbfill').style.width=pct+'%';
+  document.getElementById('sbpct').textContent=pct+'% completado';
+  var ss=mod().slides,isEx=sl()&&sl().t==='exam';
+  document.getElementById('vcnt').textContent=(CS+1)+'/'+ss.length;
+  document.getElementById('bnext').style.display=(isEx||(CM===MODS.length-1&&CS===ss.length-1))?'none':'inline-block';
+  document.getElementById('bprev').style.visibility=(CM===0&&CS===0)?'hidden':'visible';
+  updNextBtn();
+}
+
+document.addEventListener('keydown',function(e){
+  if(['INPUT','SELECT','TEXTAREA'].indexOf(e.target.tagName)>=0)return;
+  if(e.key==='ArrowRight')nxt();
+  if(e.key==='ArrowLeft')prev();
+});
+
+updBadge();render();
+
+</script>
+
+
+<div id="xp-toast"><div class="t-ttl" id="t-ttl">⚡ +5 XP</div><div class="t-body" id="t-body">¡Explorando!</div><div class="t-sub" id="t-sub"></div></div>
+<div id="star-modal">
+  <div class="smbox">
+    <span class="sm-em" id="sm-em">⭐⭐⭐</span>
+    <div class="sm-ttl" id="sm-ttl">¡Excelente!</div>
+    <div class="sm-mod" id="sm-mod">Módulo completado</div>
+    <div class="sm-xp" id="sm-xp">+150 XP ganados</div>
+    <button class="sm-btn" onclick="closeStarModal()">Continuar →</button>
+  </div>
+</div>
+</body>
+</html>
